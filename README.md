@@ -150,13 +150,23 @@ fuzzy-audiogram/
 
 ## 📚 Manuscript
 
-A full IMRaD manuscript outline is available in [`MANUSCRIPT_OUTLINE.md`](MANUSCRIPT_OUTLINE.md), targeting:
+The manuscript is prepared for **Biomedical Signal Processing and Control**
+(Elsevier). The submission package, and the scripts that build and verify it,
+are in [`bspc/`](bspc/):
 
-- **International Journal of Audiology**
-- **Biomedical Signal Processing and Control**
-- **Journal of the American Academy of Audiology**
-- **Computers in Biology and Medicine**
-- **IEEE Transactions on Neural Systems and Rehabilitation Engineering**
+```bash
+python3 bspc/build_bspc.py               # manuscript, highlights, cover letter
+python3 bspc/make_supplementary_bspc.py  # Table S1, Table S2, Figure S1
+python3 bspc/make_figures_bspc.py        # 600 dpi TIFF artwork
+python3 bspc/verify_bspc.py              # 40 journal-compliance checks
+```
+
+`bspc/verify_bspc.py` encodes the journal's requirements — abstract length,
+keyword count, highlight character limits, section numbering, reference
+numbering and resolution, dangling cross-references, embedded figures, page
+size, artwork resolution — and exits non-zero if any fails, so the package can
+be re-checked after any edit. [`bspc/README_SUBMISSION.md`](bspc/README_SUBMISSION.md)
+maps each requirement to the file that satisfies it.
 
 ### Reproducing the reported numbers
 
