@@ -51,6 +51,30 @@ def md_table(rows, fmt=None):
     return "\n".join(out)
 
 
+def normalise(path):
+    """A4 landscape with compact table type: Table S1 has eight columns."""
+    import docx
+    from docx.enum.section import WD_ORIENT
+    from docx.shared import Cm, Pt
+
+    d = docx.Document(str(path))
+    for sec in d.sections:
+        sec.orientation = WD_ORIENT.LANDSCAPE
+        sec.page_width, sec.page_height = Cm(29.7), Cm(21.0)
+        sec.left_margin = sec.right_margin = Cm(1.5)
+        sec.top_margin = sec.bottom_margin = Cm(1.5)
+    for tbl in d.tables:
+        tbl.autofit = True
+        for row in tbl.rows:
+            for cell in row.cells:
+                for para in cell.paragraphs:
+                    for run in para.runs:
+                        run.font.size = Pt(8)
+    d.core_properties.title = "Supplementary material"
+    d.core_properties.author = "Sanyaolu Ameye"
+    d.save(str(path))
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
 
@@ -110,6 +134,7 @@ these data.
                           outputfile="Supplementary_Material.docx",
                           extra_args=[f"--reference-doc={ROOT/'manuscript'/'cmbp_reference.docx'}",
                                       "--resource-path=."])
+    normalise(OUT / "Supplementary_Material.docx")
     print(f"  Supplementary_Material.docx ({(OUT/'Supplementary_Material.docx').stat().st_size/1024:.0f} KB)")
     print(f"  Table S2 rows: {len(rows2)}")
 
