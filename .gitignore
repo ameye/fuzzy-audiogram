@@ -16,6 +16,7 @@ submission/
 !bspc/submission/
 !bspc/submission/**
 CMPB_Submission_Package.zip
+BSPC_Submission_Package.zip
 
 # OAUTHC EDA — patient-level clinical data must never be committed
 oatuhc_eda/raw_export.csv

@@ -9,6 +9,7 @@ python3 bspc/build_bspc.py            # manuscript, highlights, cover letter
 python3 bspc/make_supplementary_bspc.py
 python3 bspc/make_figures_bspc.py
 python3 bspc/verify_bspc.py           # 40 compliance checks; exits 1 on failure
+python3 bspc/make_package.py          # BSPC_Submission_Package.zip, verified entry by entry
 ```
 
 ## What is in `bspc/submission/`
