@@ -19,6 +19,7 @@ python3 bspc/make_package.py          # BSPC_Submission_Package.zip, verified en
 | `Manuscript_BSPC.docx` | Manuscript | Single column, A4, numbered sections, 4 editable tables, no embedded figures |
 | `Highlights.docx` | Highlights | 5 bullets, longest 79 characters |
 | `Cover_Letter.docx` | Cover letter | Addressed to the Editors-in-Chief |
+| `tables/Table_1..4.docx` | Table | One editable file per table, caption above, note below |
 | `figures/Figure_1..4.tif` (+ `.png`) | Figure | 600 dpi, TIFF preferred by Elsevier |
 | `figures/Graphical_Abstract.tif` (+ `.png`) | Graphical abstract | 3600 x 1440 px, horizontal |
 | `Supplementary_Material.docx` | Supplementary material | Table S1, Table S2, Figure S1 |
@@ -37,7 +38,7 @@ python3 bspc/make_package.py          # BSPC_Submission_Package.zip, verified en
 | Graphical abstract ≥ 1328 px wide, horizontal | `Graphical_Abstract.tif` |
 | Numbered sections 1, 1.1, 1.1.1; cross-references by number | 1–6 with 33 subsections, no "the text" references |
 | Math as editable text | 53 native Word equations (OMML), no images |
-| Tables as editable text, numbered, captioned, cited | Tables 1–4 |
+| Tables as editable text, numbered, captioned, cited | `tables/Table_1..4.docx`; captions repeated in the manuscript |
 | Figures as separate files, captions in the manuscript | `figures/`, "Figure captions" section |
 | Article structure incl. theory/calculation | Section 2 "Theory and calculation" |
 | Acknowledgements directly before the reference list | Back matter order |
@@ -74,7 +75,10 @@ Formatting and framing only. No reported number, table, figure or claim was alte
 8. **Data availability** rewritten to Option C: three NHANES dataset references with
    URLs and access dates added to the bibliography.
 9. **Back matter reordered** so Acknowledgements sit immediately before References.
-10. **Artwork** exported as 600 dpi TIFF with Elsevier's naming.
+10. **Tables moved out of the manuscript** into one editable file each, caption above and
+    note below, with the captions left in the manuscript so the text still reads with them
+    in place.
+11. **Artwork** exported as 600 dpi TIFF with Elsevier's naming.
 
 ## Before uploading — decisions only the author can make
 

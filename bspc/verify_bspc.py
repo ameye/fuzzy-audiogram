@@ -39,6 +39,8 @@ if not MS.exists():
 
 d = docx.Document(str(MS))
 paras = d.paragraphs
+TABLEDIR = SUB / "tables"
+tbl_files = sorted(TABLEDIR.glob("Table_*.docx"))
 texts = [p.text.strip() for p in paras]
 
 # ---------------------------------------------------------------- abstract
@@ -145,6 +147,9 @@ ref_secs = set(re.findall(r"Section (\d+(?:\.\d+)?)", body))
 ok(ref_secs <= have_secs, "Section cross-references resolve",
    f"referenced {sorted(ref_secs)}, missing {sorted(ref_secs - have_secs)}")
 ok(main_tabs <= {"1", "2", "3", "4"}, "Main table references resolve", f"{sorted(main_tabs)}")
+built_tbl_files = set(t.name.split("_")[1].split(".")[0] for t in tbl_files)
+ok(main_tabs <= built_tbl_files, "Every table the text cites exists as a file",
+   f"cited {sorted(main_tabs)}, built {sorted(built_tbl_files)}")
 
 # ---------------------------------------------------------------- files
 with zipfile.ZipFile(MS) as z:
@@ -154,8 +159,14 @@ ok(not media, "Manuscript carries no embedded figures", f"{len(media)} media fil
 sec = d.sections[0]
 ok(abs(sec.page_width.cm - 21.0) < 0.2 and abs(sec.page_height.cm - 29.7) < 0.2,
    "A4 page size", f"{sec.page_width.cm:.1f} x {sec.page_height.cm:.1f} cm")
-ok(not d.tables[0].rows[0].cells[0].width, "Tables are editable text, not images") if d.tables else None
-ok(len(d.tables) == 4, "Four tables present as editable text", f"{len(d.tables)}")
+ok(len(d.tables) == 0, "Manuscript carries no table bodies", "tables are separate files")
+ok(len(tbl_files) == 4, "Four tables supplied as separate editable files",
+   ", ".join(t.name for t in tbl_files))
+for tf in tbl_files:
+    td = docx.Document(str(tf))
+    ok(len(td.tables) == 1, f"{tf.name} holds one editable table", f"{len(td.tables)}")
+    first = next((x.text.strip() for x in td.paragraphs if x.text.strip()), "")
+    ok(first.startswith("Table "), f"{tf.name} caption sits above the table", first[:38])
 
 figdir = SUB / "figures"
 for i in range(1, 5):
