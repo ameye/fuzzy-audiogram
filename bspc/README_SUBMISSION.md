@@ -9,7 +9,8 @@ python3 bspc/build_bspc.py            # manuscript, highlights, cover letter
 python3 bspc/make_supplementary_bspc.py
 python3 bspc/make_figures_bspc.py
 
-python3 bspc/build_reading_copy.py    # Reading_Copy.docx: figures, tables, supplement inlinepython3 bspc/verify_bspc.py           # 40 compliance checks; exits 1 on failure
+python3 bspc/build_reading_copy.py    # Reading_Copy.docx: figures, tables, supplement inline
+TECTONIC=/path/to/tectonic python3 bspc/build_reading_pdf.py   # Reading_Copy.pdf via XeTeXpython3 bspc/verify_bspc.py           # 40 compliance checks; exits 1 on failure
 python3 bspc/make_package.py          # BSPC_Submission_Package.zip, verified entry by entry
 ```
 
@@ -28,6 +29,8 @@ python3 bspc/make_package.py          # BSPC_Submission_Package.zip, verified en
 | `references_bspc.bib` | — | Bibliography source, archived for reproducibility |
 | `Reading_Copy.docx` | — | Not a submission item: one file with every figure, table and
 supplement embedded at its first mention, for reading and circulation |
+| `Reading_Copy.pdf` | — | The same, typeset in LaTeX: numbered equations, floats that keep
+captions with their figures, tables scaled to the text block |
 
 ## How each journal requirement is met
 
