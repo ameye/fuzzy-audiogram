@@ -96,6 +96,14 @@ Formatting and framing only. No reported number, table, figure or claim was alte
     staged a reveal or fronted a list and are now full stops, commas or relative clauses.
     Two figure captions lost theirs as well. What remains is the title's subtitle colon,
     the ORCID and E-mail labels, and the colons inside the equations.
+15. **Measurement resolution stated.** Thresholds in all three NHANES cycles are multiples
+    of 5 dB, so a four-frequency pure-tone average can only take 1.25 dB steps. The text
+    said "one decibel can change a diagnosis", which that quantisation rules out; it now
+    says "a single step of the pure-tone average", and the abstract gives 1.25 dB. A 10 dB
+    graded region therefore spans eight attainable values, stated in Section 2.5, and the
+    limitation is recorded. The ±5 dB test–retest claim now cites Stuart et al. [3], which
+    was in the bibliography but never cited. No reported metric changes: the model never
+    assumed 1 dB inputs, and every statistic was computed on the recorded values.
 
 ## Before uploading — decisions only the author can make
 

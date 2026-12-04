@@ -18,7 +18,7 @@ ORCID: 0000-0002-5217-7997
 
 ## Abstract {.unnumbered}
 
-**Background.** Pure-tone audiometry samples hearing threshold at seven frequencies. Practice then collapses that vector into a pure-tone average and grades it against fixed cut-points, so two ears a decibel apart, a difference inside the test–retest error, end up in different categories.
+**Background.** Pure-tone audiometry samples hearing threshold at seven frequencies. Practice then collapses that vector into a pure-tone average and grades it against fixed cut-points, so two ears whose pure-tone averages differ by 1.25 dB, well inside the test–retest error, end up in different categories.
 
 **Objective.** To formulate, validate and release a Mamdani fuzzy inference system that carries the threshold vector through to a graded severity profile instead of returning a single label.
 
@@ -34,7 +34,7 @@ ORCID: 0000-0002-5217-7997
 
 Pure-tone audiometry reports hearing threshold in decibels at seven octave and inter-octave frequencies from 0.25 to 8 kHz. Each ear is therefore observed as a short vector sampled in the frequency domain, not as a scalar. Clinical practice discards that structure. The seven values are condensed into a pure-tone average (PTA), and the average is graded against fixed cut-points, most commonly the six-category Clark scheme [@clark1981] or the five-category WHO tables [@who1997]. The convention is simple, and it is embedded in reporting standards, disability assessment and hearing-aid candidacy criteria worldwide.
 
-Those limits belong to the decision layer, not to the measurement. A continuous quantity is quantised into six bins, so one decibel can change a diagnosis and a meaningful difference inside a bin goes unseen. The boundaries are administrative. Test–retest variability of ±5 dB exceeds the distance between adjacent categories, which leaves many ears within measurement noise of a verdict; re-test them and the label moves. Averaging discards configuration as well, so a flat loss and a notched one can share an average and imply different pathologies. No category label carries trajectory.
+Those limits belong to the decision layer, not to the measurement. A continuous quantity is quantised into six bins, so a single step of the pure-tone average can change a diagnosis and a meaningful difference inside a bin goes unseen. The boundaries are administrative. Test–retest variability of ±5 dB [@stuart1991] exceeds the distance between adjacent categories, which leaves many ears within measurement noise of a verdict; re-test them and the label moves. Averaging discards configuration as well, so a flat loss and a notched one can share an average and imply different pathologies. No category label carries trajectory.
 
 Approaches that soften these boundaries already exist. Machine-learning systems read digitised audiogram images and label the same crisp severity levels. What produced the label stays out of sight [@achakulvisut2025]. Data-driven profiling recovers phenotypes in much the same way [@saak2022; @saak2025]. Both answer a different question. What is at stake here is representation. Gradation has to stay visible in the measured quantity, and the reasoning has to stay legible to the clinician who acts on the result.
 
@@ -102,7 +102,7 @@ $$F : \mathbb{R}^7 \to [0,1]^6 \times [0,100], \quad F(\mathbf{x}) = \left(\bold
 
 The components of this map carry properties a crisp grader lacks. Output is bounded, so no input yields an undefined or out-of-range grade. Both membership functions and clipping implication are piecewise linear, and the centroid of a max-aggregate of such functions varies continuously with the input, so the map is continuous. The severity component is a partition of unity, which puts partial belonging on the record where it can be inspected.
 
-The graded region is the width over which two adjacent memberships are both non-zero. Widen it past the ±5 dB test–retest variability of pure-tone audiometry, and a re-test that moves a threshold by the measurement error shifts membership between categories. The label itself does not flip. That is the behaviour a decision layer should show at a boundary, so the width is a design parameter with a clinical meaning rather than a smoothing constant. Section 4.7 sweeps it.
+The graded region is the width over which two adjacent memberships are both non-zero. Widen it past the ±5 dB test–retest variability of pure-tone audiometry, and a re-test that moves a threshold by the measurement error shifts membership between categories. The label itself does not flip. That is the behaviour a decision layer should show at a boundary, so the width is a design parameter with a clinical meaning rather than a smoothing constant. At the recording resolution of these data the pure-tone average moves in 1.25 dB steps, so a 10 dB graded region spans eight attainable values. Section 4.7 sweeps the width.
 
 Interpretability here is structural. The rule base can be enumerated, each rule read as a sentence, and the contribution of a rule to a given output is its firing strength $\alpha_k$. A clinician or regulator can review the decision layer directly instead of auditing a surrogate.
 
@@ -110,7 +110,7 @@ Interpretability here is structural. The rule base can be enumerated, each rule 
 
 ## Study design and data source
 
-This was a cross-sectional secondary analysis of audiometric data from three National Health and Nutrition Examination Survey (NHANES) cycles that administered air-conduction pure-tone audiometry to adults aged 20–69 years in 1999–2000 (AUX1), 2011–2012 (AUX_G) and 2015–2016 (AUX_I) [@nhanes2024aux1; @nhanes2024auxg; @nhanes2024auxi]. Thresholds were recorded at 500, 1000, 2000, 3000, 4000, 6000 and 8000 Hz in each ear.
+This was a cross-sectional secondary analysis of audiometric data from three National Health and Nutrition Examination Survey (NHANES) cycles that administered air-conduction pure-tone audiometry to adults aged 20–69 years in 1999–2000 (AUX1), 2011–2012 (AUX_G) and 2015–2016 (AUX_I) [@nhanes2024aux1; @nhanes2024auxg; @nhanes2024auxi]. Thresholds were recorded at 500, 1000, 2000, 3000, 4000, 6000 and 8000 Hz in each ear. They follow standard clinical practice in 5 dB steps, and every threshold in the three cycles is a multiple of 5 dB. A four-frequency pure-tone average of such thresholds therefore takes values in 1.25 dB steps, which is the resolution at which the membership functions are evaluated.
 
 ## Study sample and data cleaning
 
@@ -238,7 +238,7 @@ The results are consistent with the computational audiology literature. Object-d
 
 ## Limitations
 
-Only air-conduction thresholds were used, so the framework grades combined loss and cannot separate sensorineural from conductive or mixed components. The complex-interaction rules therefore capture contour rather than pathophysiological mixed loss. The rule base has not undergone formal Delphi consensus. The three cycles covered adults aged 20 to 69 years, so children and older adults are not represented and extended high-frequency audiometry was not covered.
+Only air-conduction thresholds were used, so the framework grades combined loss and cannot separate sensorineural from conductive or mixed components. The complex-interaction rules therefore capture contour rather than pathophysiological mixed loss. The rule base has not undergone formal Delphi consensus. The three cycles covered adults aged 20 to 69 years, so children and older adults are not represented and extended high-frequency audiometry was not covered. Thresholds were recorded in 5 dB steps, which caps the resolution at the 1.25 dB steps the input average can take; a 1 dB audiometer would populate the same graded region more finely without changing the construction.
 
 Asymmetry enters the system through a separate referral output and not through severity. An ear is graded on what that ear measured, so a 55 dB pure-tone average is graded on its own thresholds rather than on how far it differs from the contralateral side. Asymmetry points to unilateral pathology and raises a referral recommendation; it does not amplify peripheral loss. In the single-ear protocol used for validation the asymmetry input is zero and the referral output inert, so the reported figures are unaffected by this design choice.
 
