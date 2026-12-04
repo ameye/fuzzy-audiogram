@@ -84,6 +84,13 @@ Formatting and framing only. No reported number, table, figure or claim was alte
     removed, participial tails cut from 15 to 2 real instances, contrastive "rather than"
     constructions cut from 15 to 5, and the longest sentence cut from 61 to 54 words.
     No number, citation, equation or cross-reference changed; the abstract is 243 words.
+13. **Peer-review audit applied.** Results 4.1 had cited WHO 1997 for a six-category
+    distribution; that scheme is Clark's, and the citation is corrected. The WHO grade
+    table is described accurately (five grades, 26–40/41–60/61–80/>=81 dB HL, not "five
+    at 20 dB steps"). Section 5.6 no longer narrates the asymmetry module as a change
+    from an earlier version. Ten reference entries stored concatenated initials, which
+    the style printed as one initial ("Suen J"); given names now follow the CrossRef
+    record and print as "Suen JJ".
 
 ## Before uploading — decisions only the author can make
 
