@@ -79,6 +79,11 @@ Formatting and framing only. No reported number, table, figure or claim was alte
     note below, with the captions left in the manuscript so the text still reads with them
     in place.
 11. **Artwork** exported as 600 dpi TIFF with Elsevier's naming.
+12. **Prose humanised** against the manuscript humaniser's structural rules: no lexical
+    blacklist hits before or after, but em dashes removed (1 to 0), signpost openers
+    removed, participial tails cut from 15 to 2 real instances, contrastive "rather than"
+    constructions cut from 15 to 5, and the longest sentence cut from 61 to 54 words.
+    No number, citation, equation or cross-reference changed; the abstract is 243 words.
 
 ## Before uploading — decisions only the author can make
 

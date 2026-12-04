@@ -18,29 +18,29 @@ ORCID: 0000-0002-5217-7997
 
 ## Abstract {.unnumbered}
 
-**Background.** Pure-tone audiometry observes hearing threshold at seven frequencies, but practice collapses that vector to a pure-tone average graded by fixed cut-points, so ears either side of a boundary, a difference within measurement error, receive different labels.
+**Background.** Pure-tone audiometry samples hearing threshold at seven frequencies. Practice then collapses that vector into a pure-tone average and grades it against fixed cut-points, so two ears a decibel apart, a difference inside the test–retest error, end up in different categories.
 
-**Objective.** To formulate, validate and release a Mamdani fuzzy inference system mapping the audiometric threshold vector to graded severity rather than to a single label.
+**Objective.** To formulate, validate and release a Mamdani fuzzy inference system that carries the threshold vector through to a graded severity profile instead of returning a single label.
 
-**Methods.** Audiometry from three NHANES cycles (1999–2000, 2011–2012, 2015–2016) was combined and split at participant level. Six trapezoidal membership functions were constructed as a Ruspini partition, so memberships sum to one at every threshold, and a 42-rule Mamdani system with centroid defuzzification produced a Fuzzy Audiometric Index (FAI). Agreement was assessed by weighted kappa and stratified by distance from a severity boundary, with decision-curve analysis and a probabilistic benchmark scored by Brier score, log loss and calibration error.
+**Methods.** Audiometry from three NHANES cycles (1999–2000, 2011–2012, 2015–2016) was combined and split at participant level. Six trapezoidal membership functions were constructed as a Ruspini partition, so memberships sum to one at every threshold, and a 42-rule Mamdani system with centroid defuzzification produced a Fuzzy Audiometric Index (FAI). Agreement was measured by weighted kappa and stratified by distance from a severity boundary. Decision-curve analysis and a probabilistic benchmark scored by Brier score, log loss and calibration error completed the evaluation.
 
-**Results.** Among 19,623 ears from 9,843 adults, weighted kappa was 0.946, with 99.2% agreement where grading is clear and 86.3% within ±5 dB of a boundary. A proportional-odds model reproduced the reference grade exactly in all 3,913 test ears, showing the reference is a deterministic thresholding of the pure-tone average; a seven-frequency learner outperformed the index on accuracy and calibration.
+**Results.** Among 19,623 ears from 9,843 adults, weighted kappa was 0.946, with 99.2% agreement where grading is clear and 86.3% within ±5 dB of a boundary. A proportional-odds model reproduced the reference grade exactly in all 3,913 test ears, so the reference label is a deterministic thresholding of the pure-tone average. A seven-frequency learner beat the index on accuracy and calibration.
 
-**Conclusions.** The framework reproduces reference classification while returning graded membership where crisp grading forces a verdict on an uncertain threshold. Its value lies in an inspectable decision layer, a partition-of-unity output and explicit behaviour at boundaries rather than in loss minimisation.
+**Conclusions.** The framework reproduces reference classification and returns graded membership where a crisp grade has to choose. Its contribution is an inspectable decision layer and defined behaviour at boundaries, not a lower loss.
 
 **Keywords:** audiometry; fuzzy inference; Ruspini partition; hearing loss; interpretable classification; clinical decision support; NHANES
 
 # Introduction
 
-Pure-tone audiometry reports hearing threshold in decibels at seven octave and inter-octave frequencies from 0.25 to 8 kHz, so each ear is observed as a short vector sampled in the frequency domain rather than as a scalar. Clinical practice discards that structure: the seven values are condensed into a pure-tone average (PTA) and the average is graded against fixed cut-points, most commonly the six-category Clark scheme [@clark1981] or the five-category WHO tables [@who1997]. The convention is useful because it is simple, and it is embedded in reporting standards, disability assessment and hearing-aid candidacy criteria worldwide.
+Pure-tone audiometry reports hearing threshold in decibels at seven octave and inter-octave frequencies from 0.25 to 8 kHz. Each ear is therefore observed as a short vector sampled in the frequency domain, not as a scalar. Clinical practice discards that structure. The seven values are condensed into a pure-tone average (PTA), and the average is graded against fixed cut-points, most commonly the six-category Clark scheme [@clark1981] or the five-category WHO tables [@who1997]. The convention is simple, and it is embedded in reporting standards, disability assessment and hearing-aid candidacy criteria worldwide.
 
-Its limitations are equally well established, and they are limitations of the decision layer rather than of the measurement. A continuous quantity is quantised into six bins, so one decibel changes a diagnosis while a meaningful difference inside a bin is invisible. The boundaries are administrative rather than physiological: the ±5 dB test–retest variability of audiometry exceeds the distance between adjacent categories, so many ears sit within measurement noise of a verdict and their labels are unstable to re-testing. The averaging step also discards configuration, so a flat loss and a notched one can share an average while implying different pathologies, and a category label cannot express trajectory.
+Those limits belong to the decision layer, not to the measurement. A continuous quantity is quantised into six bins, so one decibel can change a diagnosis and a meaningful difference inside a bin goes unseen. The boundaries are administrative. Test–retest variability of ±5 dB exceeds the distance between adjacent categories, which leaves many ears within measurement noise of a verdict; re-test them and the label moves. Averaging discards configuration as well, so a flat loss and a notched one can share an average and imply different pathologies. No category label carries trajectory.
 
-Approaches that soften these boundaries have been proposed. Machine-learning systems that digitise audiogram images classify the same crisp severity levels without an inspectable decision [@achakulvisut2025]. Data-driven profiling recovers phenotypes without an interpretable decision [@saak2022; @saak2025]. These methods answer a different question: the difficulty is not predicting the label more accurately but representing the measured quantity so that it preserves gradation and stays legible to the clinician who acts on it.
+Approaches that soften these boundaries already exist. Machine-learning systems read digitised audiogram images and label the same crisp severity levels. What produced the label stays out of sight [@achakulvisut2025]. Data-driven profiling recovers phenotypes in much the same way [@saak2022; @saak2025]. Both answer a different question. What is at stake here is representation: keeping gradation visible in the measured quantity, and keeping the reasoning legible to the clinician who acts on the result.
 
-Fuzzy set theory fits that requirement. Membership functions express partial belonging rather than binary assignment, and a Mamdani system [@mamdani1975] states its rules in terms a clinician can read and, if necessary, modify. Read as a signal-processing object, the resulting inference system is a deterministic, bounded and piecewise-continuous mapping from the seven-dimensional threshold vector to a six-dimensional vector of severity memberships that sums to one — an interpretable decision layer placed on top of the audiometric measurement, in the sense the journal's scope describes. Fuzzy approaches have been applied to clinical diagnosis generally [@adlassnig1986] and to EEG-based dementia staging [@amezquita2021], but no published system integrates severity classification, configuration typing, asymmetry and temporal tracking in one inspectable framework validated on population-level data.
+Fuzzy set theory fits that requirement. Membership functions express partial belonging, and a Mamdani system [@mamdani1975] states its rules in terms a clinician can read and, where necessary, modify. Read as a signal-processing object, the inference system is a deterministic map from the seven-dimensional threshold vector to a six-dimensional vector of severity memberships that sums to one. It is bounded and piecewise continuous, and it sits on top of the measurement as an interpretable decision layer of the kind the journal's scope describes. Fuzzy approaches have reached clinical diagnosis [@adlassnig1986] and EEG-based dementia staging [@amezquita2021]. None published so far integrates severity classification, configuration typing, asymmetry and temporal tracking in one inspectable framework validated on population-level data.
 
-This study develops such a framework and validates it on a large nationally representative cohort. The objectives were to formulate the mapping and its partition property explicitly; to validate the index on a held-out participant-level split; to benchmark its graded output against probabilistic models using proper scoring rules; to determine how the width of the graded region affects agreement; and to test how far the results depend on the classification schema rather than on the method.
+This study develops such a framework and validates it on a large nationally representative cohort. We set out to formulate the mapping and its partition property explicitly, and to validate the index on a held-out participant-level split. Its graded output was then benchmarked against probabilistic models under proper scoring rules, the width of the graded region was swept, and the pipeline was rebuilt under a second classification schema, which tests how far the results depend on the schema rather than on the method.
 
 # Theory and calculation
 
@@ -54,13 +54,13 @@ where $\mu_A(x) = 0$ denotes complete non-membership, $\mu_A(x) = 1$ complete me
 
 $$\mu_i(x) = \begin{cases} 0, & x \le a_i \\ \frac{x - a_i}{b_i - a_i}, & a_i < x \le b_i \\ 1, & b_i < x \le c_i \\ \frac{d_i - x}{d_i - c_i}, & c_i < x \le d_i \\ 0, & x \ge d_i \end{cases} \qquad (2)$$
 
-Trapezoids were preferred to triangular or Gaussian forms because training-set distributions within each grade showed asymmetric plateau-containing shapes that symmetric or unimodal functions capture poorly.
+We chose trapezoids over triangular and Gaussian forms because training-set distributions within each grade were asymmetric and plateau-shaped, which symmetric or unimodal functions capture poorly.
 
 The six functions are constrained to a Ruspini partition [@ruspini1969], that is, a partition of unity:
 
 $$\sum_{i=1}^{6} \mu_i(x) = 1 \quad \text{for all } x \in X \qquad (3)$$
 
-so no threshold is unclassified and no threshold is counted twice. Equation (3) is a property of the construction, not a numerical coincidence: it follows from setting each trapezoid's right foot to the next category's core start and its left foot to the previous category's core end, which makes adjacent shoulders complementary linear ramps. The severity vector $\boldsymbol{\mu}(x) = (\mu_1(x), \dots, \mu_6(x))$ is therefore non-negative and sums to one at every threshold, so it is also a probability distribution over grades and can be scored as one.
+so no threshold is unclassified and none is counted twice. Equation (3) follows from the construction and is not a numerical coincidence. Setting each trapezoid's right foot to the next category's core start, and its left foot to the previous category's core end, makes adjacent shoulders complementary linear ramps. The severity vector $\boldsymbol{\mu}(x) = (\mu_1(x), \dots, \mu_6(x))$ is therefore non-negative and sums to one at every threshold, so it can be scored as a probability distribution over grades.
 
 ## Construction of the partition
 
@@ -72,7 +72,7 @@ so no threshold is unclassified and no threshold is counted twice. Equation (3) 
 4. Compute each core gap $g_i = b_{i+1} - c_i$. If $g_i$ is below the floor $\gamma$, widen it symmetrically about its midpoint to $\gamma$ and move the adjacent shoulder feet with it.
 5. Terminate the outer feet at the ends of the universe. Verify Equation (3) on a dense grid over $X$.
 
-Step 4 is the only operation that alters a fitted parameter, and it never moves a core, which is what preserves the partition property while enforcing a minimum transition width. The floor $\gamma$ is set so that the graded region is at least as wide as the test–retest variability of the measurement, and its effect is quantified by ablation in Section 4.7.
+Only step 4 alters a fitted parameter, and it never moves a core. That is what preserves the partition property while enforcing a minimum transition width. The floor $\gamma$ is set so that the graded region is at least as wide as the test–retest variability of the measurement, and its effect is quantified by ablation in Section 4.7.
 
 ## Mamdani inference
 
@@ -84,7 +84,7 @@ with firing strength, minimum (clipping) implication and max aggregation:
 
 $$\alpha_k = \min_j \mu_{A_{k,j}}(x_j), \quad \mu_{R_k}(y) = \min(\alpha_k, \mu_{B_k}(y)), \quad \mu_{\text{agg}}(y) = \max_k \mu_{R_k}(y) \qquad (5)$$
 
-Conjunction uses the minimum and disjunction the maximum, the Zadeh operators, so the rule base composes by max–min composition.
+Conjunction takes the minimum and disjunction the maximum, the Zadeh operators, and the rule base therefore composes by max–min composition.
 
 ## Defuzzification and the Fuzzy Audiometric Index
 
@@ -92,19 +92,19 @@ The aggregated consequent is reduced to a scalar by centroid of area on the outp
 
 $$\text{FAI} = \frac{\int_Y y \, \mu_{\text{agg}}(y) \, dy}{\int_Y \mu_{\text{agg}}(y) \, dy} \qquad (6)$$
 
-evaluated in discrete form on a 101-point grid. The index is reported on a 0–100 scale and is mapped onto decibels for comparison with the reference grade by a linear transfer fitted on the training partition (Section 3.9).
+Equation (6) is evaluated in discrete form on a 101-point grid. The index is reported on a 0–100 scale; for comparison with the reference grade it is mapped onto decibels by a linear transfer fitted on the training partition (Section 3.9).
 
 ## The mapping as an interpretable decision layer
 
-Taken together, Equations (2)–(6) define a deterministic map
+Equations (2)–(6) define a deterministic map
 
 $$F : \mathbb{R}^7 \to [0,1]^6 \times [0,100], \quad F(\mathbf{x}) = \left(\boldsymbol{\mu}(\mathrm{PTA}_4(\mathbf{x})), \text{FAI}(\mathbf{x})\right) \qquad (7)$$
 
-whose components have three properties that a crisp grader lacks. It is bounded, so no input produces an undefined or out-of-range grade. It is continuous and piecewise linear, because both membership functions and clipping implication are piecewise linear and the centroid of a max-aggregate of such functions varies continuously with the input. And the severity component is a partition of unity, so partial belonging is represented explicitly and can be inspected rather than inferred from a single label.
+The components of this map carry properties a crisp grader lacks. Output is bounded, so no input yields an undefined or out-of-range grade. Both membership functions and clipping implication are piecewise linear, and the centroid of a max-aggregate of such functions varies continuously with the input, so the map is continuous. The severity component is a partition of unity, which puts partial belonging on the record where it can be inspected.
 
-The graded region is the width over which two adjacent memberships are both non-zero. Where that width exceeds the ±5 dB test–retest variability of pure-tone audiometry, a re-test that moves a threshold by the measurement error shifts membership between categories rather than flipping the label, which is the behaviour a decision layer should have at a boundary. The width is therefore not a smoothing constant but a design parameter with a clinical meaning, and Section 4.7 sweeps it.
+The graded region is the width over which two adjacent memberships are both non-zero. Widen it past the ±5 dB test–retest variability of pure-tone audiometry, and a re-test that moves a threshold by the measurement error shifts membership between categories. The label itself does not flip. That is the behaviour a decision layer should show at a boundary, so the width is a design parameter with a clinical meaning rather than a smoothing constant. Section 4.7 sweeps it.
 
-Interpretability is a structural property here, not a post-hoc explanation. The rule base can be enumerated, each rule can be read as a sentence, and the contribution of a rule to a given output is its firing strength $\alpha_k$. A regulator or clinician can therefore review the decision layer directly rather than auditing a surrogate.
+Interpretability here is structural. The rule base can be enumerated, each rule read as a sentence, and the contribution of a rule to a given output is its firing strength $\alpha_k$. A clinician or regulator can review the decision layer directly instead of auditing a surrogate.
 
 # Materials and methods
 
@@ -124,7 +124,7 @@ The clean-ear dataset was split at the participant level into training (80%) and
 
 Thresholds were assigned to six severity categories and Equation (2) was fitted per category by Algorithm 1, with cores at the 25th and 75th percentiles of the training-set thresholds in each category. The categories follow the Clark scheme at 25, 40, 55, 70 and 90 dB HL [@clark1981], the convention in most clinical reporting. Clark defined those tiers on the three-frequency average, and they are applied here to the four-frequency window that WHO later adopted for grading. WHO's own grade tables use five categories at 20 dB steps [@who1991; @who1997] and its 2021 revision uses seven at 15 dB steps [@who2021]; the 2021 schema was validated alongside and is reported as a companion analysis.
 
-A data-driven fit can leave a core gap narrower than the ±5 dB test–retest variability the graded region represents, so the floor $\gamma$ of Algorithm 1 was set to 10 dB. This value was chosen before the held-out evaluation and evaluated by ablation over 4 to 16 dB. Retaining the percentile cores, each trapezoid's left foot was set to the previous category's core end and its right foot to the next category's core start, making adjacent shoulders complementary linear ramps that cross at 0.5 at the midpoint of the core gap.
+A data-driven fit can leave a core gap narrower than the ±5 dB test–retest variability the graded region represents, so the floor $\gamma$ of Algorithm 1 was set to 10 dB. This value was chosen before the held-out evaluation and evaluated by ablation over 4 to 16 dB. Retaining the percentile cores, each trapezoid's left foot was set to the previous category's core end and its right foot to the next category's core start, so adjacent shoulders are complementary linear ramps that cross at 0.5 at the midpoint of the core gap.
 
 ## Configuration and asymmetry fuzzification
 
@@ -134,23 +134,23 @@ Asymmetry was fuzzified into Symmetric (≤15 dB), Mildly (16–30 dB), Moderate
 
 ## Rule base
 
-A Mamdani-type fuzzy inference system [@mamdani1975] was constructed with 42 expert-derived rules in three functional groups: 12 severity rules mapping fuzzified thresholds to the severity output, 14 configuration rules classifying audiogram shape, and 4 complex-interaction rules for contour presentations the severity group does not capture. A further 12 rules map inter-aural asymmetry to a separate referral output, not to severity, since asymmetry points to unilateral pathology, not a poorer-hearing ear. The 42-rule base serves both single-ear and bilateral input, so the validated configuration and the deployed one coincide. Under the single-ear protocol the asymmetry input is zero and the referral output is inert.
+A Mamdani-type fuzzy inference system [@mamdani1975] was constructed with 42 expert-derived rules in three functional groups: 12 severity rules mapping fuzzified thresholds to the severity output, 14 configuration rules classifying audiogram shape, and 4 complex-interaction rules for contour presentations the severity group does not capture. A further 12 rules map inter-aural asymmetry to a separate referral output. Asymmetry points to unilateral pathology, not to a poorer-hearing ear, so it does not feed severity. The 42-rule base serves both single-ear and bilateral input, so the validated configuration and the deployed one coincide. Under the single-ear protocol the asymmetry input is zero and the referral output is inert.
 
-Inference follows Equations (4)–(6): max–min composition, fuzzy union aggregation and centroid defuzzification, giving the FAI on a 0 to 100 scale. The severity rules take the PTA-4 speech-frequency average as their primary threshold input, matching the reference standard. This keeps the FAI comparable to the standard against which it is validated, but means agreement with PTA-4 is partly by construction. Frequency-resolved information enters through the slope, notch and asymmetry inputs and through the per-frequency membership vectors.
+Inference follows Equations (4)–(6): max–min composition, fuzzy union aggregation and centroid defuzzification, which gives the FAI on a 0 to 100 scale. The severity rules take the PTA-4 speech-frequency average as their primary threshold input, which matches the reference standard. That keeps the FAI comparable to the standard it is validated against, at the cost of making agreement with PTA-4 partly a matter of construction. Frequency-resolved information enters through the slope, notch and asymmetry inputs and through the per-frequency membership vectors.
 
 ## Probabilistic comparator models
 
-Because a crisp label carries no graded information, the fuzzy output was benchmarked against probabilistic multi-class models scored by proper scoring rules, not agreement alone. The FAI's graded output is its six Ruspini memberships evaluated at the primary threshold. Those values are non-negative and sum to one, so they constitute a probability distribution over severity and can be scored as one.
+A crisp label carries no graded information, so the fuzzy output was benchmarked against probabilistic multi-class models under proper scoring rules instead of agreement alone. The graded output is the six Ruspini memberships evaluated at the primary threshold. Those values are non-negative and sum to one, which makes them a probability distribution over severity that can be scored as one.
 
 Two feature sets were used. The primary threshold alone matches the information the fuzzy severity rules consume, while the seven frequency thresholds provide the full audiogram and contain the four thresholds defining the reference label. Six models were fitted on training data and evaluated on the test set: proportional-odds ordinal logistic regression [@mccullagh1980] and multinomial logistic regression on each feature set, plus gradient boosting and a random forest on the seven-frequency set, scored by multi-class Brier score, log loss, expected calibration error and quadratic-weighted kappa. A uniform distribution provided a reference floor.
 
 ## Comparator schemas
 
-The categories are a labelling convention, not part of the method, so the pipeline was rebuilt under the WHO 2021 schema (seven categories at 20, 35, 50, 65, 80 and 95 dB HL) using the same cohort, split, core fitting, construction and calibration. The two arms differ only in schema. The six-category system was additionally scored against the 2021 reference, quantifying the cost of a mismatch between fitted categories and the boundaries claimed.
+The categories are a labelling convention, not part of the method. The pipeline was therefore rebuilt under the WHO 2021 schema (seven categories at 20, 35, 50, 65, 80 and 95 dB HL) with the same cohort, split, core fitting, construction and calibration. The two arms differ only in schema. The six-category system was additionally scored against the 2021 reference, which quantifies the cost of a mismatch between the fitted categories and the boundaries claimed.
 
 ## Evaluation metrics
 
-Primary metrics were weighted Cohen's κ (quadratic weights), mean absolute error, and agreement stratified by borderline (±5 dB of a boundary) versus clear-case (≥6 dB) status. Bland–Altman analysis compared FAI with PTA-4 after a linear transfer fitted on the training partition mapped the index onto the decibel scale. Per-class sensitivity, specificity and precision were reported to expose the contribution of the majority class to the aggregate figures.
+Primary metrics were weighted Cohen's κ (quadratic weights), mean absolute error, and agreement stratified by borderline (±5 dB of a boundary) and clear-case (≥6 dB) status. Bland–Altman analysis compared the FAI with PTA-4 once a linear transfer fitted on the training partition had mapped the index onto the decibel scale. Per-class sensitivity, specificity and precision were reported so that the contribution of the majority class to the aggregate figures stays visible.
 
 Decision-curve analysis [@vickers2006] compared FAI-based with PTA-4-based referral across threshold probabilities from 0.05 to 0.30, with the risk model fitted on the training partition. For each threshold probability $t$, net benefit was $\mathrm{TP}/n - \mathrm{FP}/n \times t/(1-t)$, with treat-all and treat-none providing reference curves, and two outcomes were evaluated.
 
@@ -170,7 +170,7 @@ No ethics approval was required for this secondary analysis of de-identified, pu
 
 ## Cohort characteristics
 
-The cohort comprised 10,889 adults aged 20–69. After exclusions, 19,623 ears from 9,843 adults had complete air-conduction thresholds at all seven frequencies: 15,710 ears (7,881 participants) in the training set and 3,913 (1,962 participants) in the test set. Thresholds were right-skewed with a floor effect at 0 to 10 dB HL, rising from 11.2 dB HL at 500 Hz to 27.4 dB HL at 8 kHz, consistent with age-related and noise-induced high-frequency loss. Under the WHO PTA-4 classification [@who1997], 88.1% of ears were normal, 8.7% mild, 2.2% moderate, 0.6% moderately severe, 0.3% severe and 0.1% profound.
+The cohort comprised 10,889 adults aged 20–69. After exclusions, 19,623 ears from 9,843 adults had complete air-conduction thresholds at all seven frequencies: 15,710 ears (7,881 participants) in the training set and 3,913 (1,962 participants) in the test set. Thresholds were right-skewed with a floor effect at 0 to 10 dB HL and rose from 11.2 dB HL at 500 Hz to 27.4 dB HL at 8 kHz, a gradient consistent with age-related and noise-induced high-frequency loss. Under the WHO PTA-4 classification [@who1997], 88.1% of ears were normal, 8.7% mild, 2.2% moderate, 0.6% moderately severe, 0.3% severe and 0.1% profound.
 
 Nearly one in five ears (17.8%) fell within ±5 dB of a boundary, where crisp classification is least certain.
 
@@ -180,9 +180,9 @@ The percentile-based optimisation produced the Ruspini-partition functions shown
 
 ## Classification agreement with the reference grade
 
-On the test set the FAI achieved weighted Cohen's κ = 0.946 against the Clark PTA-4 grade, with 96.9% overall agreement and a mean absolute error of 4.32 dB. Agreement was 99.2% for clear cases (≥6 dB from a boundary) and 86.3% within the borderline zone (±5 dB, 17.8% of test ears). Spearman's correlation was 0.812, restricted in range because 89.1% of test ears are normal and the upper tail is compressed. Kappa and MAE are therefore the more direct agreement measures.
+On the test set the FAI achieved weighted Cohen's κ = 0.946 against the Clark PTA-4 grade, with 96.9% overall agreement and a mean absolute error of 4.32 dB. Agreement was 99.2% for clear cases (≥6 dB from a boundary) and 86.3% within the borderline zone (±5 dB, 17.8% of test ears). Spearman's correlation was 0.812, restricted in range because 89.1% of test ears are normal and the upper tail is compressed. Kappa and MAE are the more direct agreement measures here.
 
-Per-class performance is given in Table 1. Sensitivity was 0.978 for normal and 0.977 for mild, fell to 0.507 for moderate and recovered to 0.885 for moderately severe. Macro-averaged sensitivity was 0.891 against the 96.9% overall figure, which the normal majority determines. Of 122 disagreements, 101 moved upward by one grade and 21 downward, a predominantly upward error structure that increases false-positive referrals.
+Sensitivity was 0.978 for normal ears and 0.977 for mild, fell to 0.507 for moderate and recovered to 0.885 for moderately severe (Table 1). Macro-averaged sensitivity came to 0.891 against the 96.9% overall figure, which the normal majority determines. Of 122 disagreements, 101 moved upward by one grade and 21 downward; that upward bias increases false-positive referrals.
 
 ## Agreement and distance from the severity boundary
 
@@ -190,9 +190,9 @@ Agreement recovered with distance from the boundary (Figure 2b): 86.3% within ±
 
 ## Probabilistic comparison with machine-learning models
 
-Table 2 reports the probabilistic benchmark. A proportional-odds ordinal logistic regression on the primary threshold alone reproduced the reference grade exactly in all 3,913 test ears, with a Brier score and log loss of 0.0000, as did the same model on all seven frequencies. The reference label is therefore not a prediction target but a deterministic thresholding of the pure-tone average, so agreement metrics cannot discriminate between models: any model able to represent monotone thresholds recovers it exactly, so residuals measure how well each approximation fits a step function.
+The probabilistic benchmark (Table 2) separates the models that saturate from the ones that do not. A proportional-odds ordinal logistic regression on the primary threshold alone reproduced the reference grade exactly in all 3,913 test ears, with a Brier score and log loss of 0.0000, and so did the same model on all seven frequencies. The reference label is therefore not a prediction target. It is a deterministic thresholding of the pure-tone average, so agreement metrics cannot discriminate between models: any model that can represent monotone thresholds recovers it exactly, and the residuals measure only how well each approximation fits a step function.
 
-Among the models that do not saturate, the FAI membership vector returned a Brier score of 0.0482, log loss 0.0810 and expected calibration error 0.0266, against 0.0136, 0.0302 and 0.0021 for gradient boosting on the richer seven-frequency input. The ensemble was better on every metric, so the index is not competitive with it on accuracy: read on a single threshold, not seven, its arg-max recovered the reference grade at kappa 0.9453.
+Among the models that do not saturate, the FAI membership vector returned a Brier score of 0.0482, log loss 0.0810 and expected calibration error 0.0266, against 0.0136, 0.0302 and 0.0021 for gradient boosting on the richer seven-frequency input. The ensemble was better on every metric, so the index is not competitive on accuracy. Read on a single threshold instead of seven, its arg-max recovered the reference grade at kappa 0.9453.
 
 ## Decision-curve analysis
 
@@ -202,7 +202,7 @@ FAI-based referral maintained net benefit comparable to PTA-4-based referral acr
 
 Flooring the core gaps at 10 dB against the raw percentile gaps, which ranged from 5.7 to 13.6 dB, moved weighted kappa from 0.9437 to 0.9460 (+0.0022, 95% CI −0.0014 to +0.0058), borderline agreement from 85.9% to 86.3% and clear-case agreement from 99.0% to 99.2%. The raw gaps were therefore already behaving like a floor near 4 dB, and the deployed setting buys a small, non-significant gain over them.
 
-Sweeping the floor from 4 to 16 dB in 2 dB steps made the deployed setting the best-performing floor (Table 3): every setting except 4 dB differed significantly from 10 dB. Absolute error nevertheless fell monotonically with width, from 4.34 to 4.17 dB, so categorical and continuous agreement diverge: wider shoulders smooth the graded output while blurring the boundary.
+Sweeping the floor from 4 to 16 dB in 2 dB steps made the deployed setting the best-performing floor (Table 3); every setting except 4 dB differed significantly from 10 dB. Absolute error nevertheless fell monotonically with width, from 4.34 to 4.17 dB. Categorical and continuous agreement therefore diverge, since wider shoulders smooth the graded output and blur the boundary at the same time.
 
 ## Validation under the WHO 2021 schema
 
@@ -216,17 +216,17 @@ Four synthetic archetypes illustrate the framework (Figure 4, threshold arrays i
 
 ## Principal findings
 
-A Mamdani fuzzy inference system was developed and validated that maps pure-tone thresholds onto a continuous index while preserving the information crisp classification discards. On held-out NHANES ears the FAI achieved weighted kappa 0.946 and matched the crisp grade in 99.2% of clear cases. The system reproduces standard practice without disturbing it. The reference label proved to be a deterministic thresholding of the pure-tone average, so agreement cannot measure a graded representation. Behaviour near the boundary carries the signal: agreement falls to 86.3% there, against 99.2% for unambiguous ears. Widening the graded region left agreement essentially unchanged.
+A Mamdani fuzzy inference system was developed and validated that maps pure-tone thresholds onto a continuous index while preserving the information crisp classification discards. On held-out NHANES ears the FAI achieved weighted kappa 0.946 and matched the crisp grade in 99.2% of clear cases. The system reproduces standard practice without disturbing it. The reference label proved to be a deterministic thresholding of the pure-tone average, so agreement cannot measure a graded representation. Behaviour near the boundary carries the signal. Agreement falls to 86.3% there, against 99.2% for unambiguous ears. Widening the graded region left agreement essentially unchanged.
 
 ## Agreement cannot evidence the graded representation
 
-The probabilistic benchmark produced the key result. A proportional-odds ordinal logistic regression recovered the reference grade exactly in all 3,913 test ears with a Brier score of zero, which is not a strong model but proof the label is a deterministic monotone function of the pure-tone average. The mechanism is complete quasi-separation: the maximum-likelihood estimate diverges, having no interior optimum, so the fitted probabilities are exactly 0 and 1. Agreement metrics therefore saturate, so a graded representation cannot be shown to be better by kappa.
+The probabilistic benchmark produced the key result. A proportional-odds ordinal logistic regression recovered the reference grade exactly in all 3,913 test ears with a Brier score of zero, which is not a strong model but proof the label is a deterministic monotone function of the pure-tone average. The mechanism is complete quasi-separation. The maximum-likelihood estimate diverges and has no interior optimum, so the fitted probabilities are exactly 0 and 1. Agreement metrics therefore saturate, and kappa cannot show a graded representation to be better.
 
-The remaining differences separate the approximations. Gradient boosting, on seven-frequency input, scored kappa 0.9832 against the memberships' 0.9453, with a lower Brier score (0.0136 against 0.0482), lower log loss (0.0302 against 0.0810) and better calibration (expected calibration error 0.0021 against 0.0266). Read on one threshold rather than seven the index is at an information disadvantage no construction removes. The probabilistic properties discriminate. What the index offers instead is an inspectable rule base, a graded output no crisp classifier provides, and explicit behaviour at the boundaries where graders disagree. Membership degrees are not probabilities: they express graded belonging to a category, the vagueness of a boundary, not the aleatory uncertainty of an outcome, and are scored as a distribution over grades rather than a belief about one.
+The remaining differences separate the approximations. Gradient boosting, on seven-frequency input, scored kappa 0.9832 against the memberships' 0.9453, with a lower Brier score (0.0136 against 0.0482), lower log loss (0.0302 against 0.0810) and better calibration (expected calibration error 0.0021 against 0.0266). On one threshold instead of seven the index carries an information disadvantage no construction removes, and the probabilistic properties discriminate. What it offers instead is an inspectable rule base, a graded output no crisp classifier provides, and defined behaviour at the boundaries where graders disagree. Membership degrees are not probabilities. They express graded belonging to a category, the vagueness of a boundary, not the aleatory uncertainty of an outcome, and they are scored as a distribution over grades rather than as a belief about one.
 
 ## The classification schema is a parameter
 
-The construction is not tied to the 25/40/55/70/90 boundaries, which trace to Clark. The same cores, partition and calibration applied to the 2021 boundaries produced a better-calibrated system with lower absolute error, so the framework is schema-agnostic and agreement figures are interpretable only against the schema they were computed with. A change to WHO's grade table would require recalibration, not redesign. A Takagi–Sugeno–Kang system would avoid the boundary compression of centroid defuzzification and map onto decibels directly, but it replaces the linguistic consequent with a numeric one, discarding the rule trace a clinician can read and a regulator can review. That interpretability is why a Mamdani architecture was retained.
+The construction is not tied to the 25/40/55/70/90 boundaries, which trace to Clark. The same cores, partition and calibration applied to the 2021 boundaries produced a better-calibrated system with lower absolute error, so the framework is schema-agnostic and agreement figures are interpretable only against the schema they were computed with. A change to WHO's grade table would require recalibration, not redesign. A Takagi–Sugeno–Kang system would avoid the boundary compression of centroid defuzzification and map onto decibels directly, but it replaces the linguistic consequent with a numeric one and gives up the rule trace a clinician can read and a regulator can review. That trace is why we kept a Mamdani architecture.
 
 ## Clinical implications
 
@@ -250,7 +250,7 @@ Additional inputs can be accommodated by adding membership functions and rules, 
 
 # Conclusions
 
-The Fuzzy Audiometric Index provides a continuous, frequency-resolved, interpretable classification of hearing loss that preserves the gradation lost to crisp thresholds. Formulated as a partition-of-unity mapping from the audiometric threshold vector to a graded severity vector, it is auditable by construction rather than by post-hoc explanation. Validated on held-out NHANES ears, it agrees substantially with the reference classification while preserving borderline, configuration and graded information. The probabilistic benchmark shows the reference label is a deterministic thresholding of its input, so agreement cannot evidence a graded representation. A seven-frequency learner outperforms the index on accuracy and calibration, locating its value in interpretability and the graded output, not accuracy. The implementation is open source and the reported results are reproducible from committed code.
+The Fuzzy Audiometric Index provides a continuous, frequency-resolved, interpretable classification of hearing loss that preserves the gradation lost to crisp thresholds. Formulated as a partition-of-unity mapping from the audiometric threshold vector to a graded severity vector, its auditability comes from the construction and not from a post-hoc explanation. Validated on held-out NHANES ears, it agrees substantially with the reference classification while preserving borderline, configuration and graded information. The probabilistic benchmark shows the reference label is a deterministic thresholding of its input, so agreement cannot evidence a graded representation. A seven-frequency learner outperforms the index on accuracy and calibration, which places its value in interpretability and in the graded output, not in accuracy. The implementation is open source and the reported results are reproducible from committed code.
 
 # CRediT authorship contribution statement {.unnumbered}
 
