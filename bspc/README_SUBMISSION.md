@@ -91,6 +91,11 @@ Formatting and framing only. No reported number, table, figure or claim was alte
     from an earlier version. Ten reference entries stored concatenated initials, which
     the style printed as one initial ("Suen J"); given names now follow the CrossRef
     record and print as "Suen JJ".
+14. **Colons cut.** Twenty-three colons stood in the body prose, seven of them handing a
+    sentence to a display equation, which is conventional and kept. The other sixteen either
+    staged a reveal or fronted a list and are now full stops, commas or relative clauses.
+    Two figure captions lost theirs as well. What remains is the title's subtitle colon,
+    the ORCID and E-mail labels, and the colons inside the equations.
 
 ## Before uploading — decisions only the author can make
 

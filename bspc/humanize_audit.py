@@ -65,6 +65,23 @@ def main():
     en = body.count("\u2013")
     print(f"DASHES: em {em}, en {en}  (en dash is legitimate in numeric ranges)")
 
+    # colons before a display equation are conventional; the rest are cadence tells
+    # A colon that hands the sentence to a display equation, or that labels a
+    # run-in heading or a CRediT block, is structure. Anything else is cadence.
+    colons = urls = 0
+    for b in (b for s_, b in blocks):
+        b = b.strip()
+        if b.startswith(("$", ":::")):   # display maths and div fences
+            continue
+        b = re.sub(r"\$[^$]*\$", "", b)   # inline maths: "mu_A : X -> [0,1]" is notation
+        colons += b.count(":")
+        urls += b.count("://")
+        if b.endswith(":"):
+            colons -= 1
+        elif re.match(r"^\*\*[^*]{1,40}:\*\*", b):
+            colons -= 1
+    print(f"COLONS: {colons - urls} in running prose")
+
     tails = re.findall(r",\s+(?:thereby\s+)?(\w+ing)\b", body)
     print("PARTICIPIAL TAILS:", len(tails), tails[:12])
 
