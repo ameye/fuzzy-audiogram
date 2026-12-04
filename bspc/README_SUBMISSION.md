@@ -8,7 +8,8 @@ generated; nothing is hand-edited. Rebuild with:
 python3 bspc/build_bspc.py            # manuscript, highlights, cover letter
 python3 bspc/make_supplementary_bspc.py
 python3 bspc/make_figures_bspc.py
-python3 bspc/verify_bspc.py           # 40 compliance checks; exits 1 on failure
+
+python3 bspc/build_reading_copy.py    # Reading_Copy.docx: figures, tables, supplement inlinepython3 bspc/verify_bspc.py           # 40 compliance checks; exits 1 on failure
 python3 bspc/make_package.py          # BSPC_Submission_Package.zip, verified entry by entry
 ```
 
@@ -25,6 +26,8 @@ python3 bspc/make_package.py          # BSPC_Submission_Package.zip, verified en
 | `Supplementary_Material.docx` | Supplementary material | Table S1, Table S2, Figure S1 |
 | `Table_S1.csv`, `Table_S2.csv`, `Figure_S1.png` | Supplementary | Machine-readable copies |
 | `references_bspc.bib` | — | Bibliography source, archived for reproducibility |
+| `Reading_Copy.docx` | — | Not a submission item: one file with every figure, table and
+supplement embedded at its first mention, for reading and circulation |
 
 ## How each journal requirement is met
 
