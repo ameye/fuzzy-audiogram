@@ -107,7 +107,7 @@ degenerate and would report only that the average is the outcome.
 Both strategies exceeded treat-all at every threshold probability. The gap of about
 0.005 in net benefit is the price of the transition bands, and it appears in the
 same place the graded output is produced: at the boundary. That is a cost, not a
-benefit, and it is stated here rather than buried.
+benefit, and it is stated here rather than buried. Table 5a collects these figures.
 
 ## Decision analysis against self-reported hearing
 
@@ -124,7 +124,7 @@ plausible range (Figure 5). The index was slightly lower at a 10% threshold
 net benefit. Categorical net reclassification was {nri_cat_ext} (95% CI {nri_cat_lo}
 to {nri_cat_hi}), with {nri_ev} among participants who reported difficulty and
 {nri_nev} among those who did not: no reclassification advantage in either
-direction. Continuous net reclassification was {nri_cont} ({nri_cont_lo} to
+direction (Table 5b, Table 6). Continuous net reclassification was {nri_cont} ({nri_cont_lo} to
 {nri_cont_hi}), favouring the average, which reflects how finely the continuous
 average tracks reported difficulty rather than any loss of clinical ground.
 
@@ -281,7 +281,7 @@ def main() -> int:
 
     # 5. limitations addition
     body = body.replace("## Generalisability and future directions",
-                        LIMITATIONS_ADD + "## Generalisability and future directions", 1)
+                        LIMITATIONS_ADD.rstrip() + "\n\n## Generalisability and future directions", 1)
 
     # 6. captions and tables
     body = re.sub(r"\*\*Figure 3\.\*\* .*?(?=\n\n)", FIG3_CAPTION, body, flags=re.S)

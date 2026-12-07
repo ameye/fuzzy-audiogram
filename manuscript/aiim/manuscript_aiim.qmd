@@ -249,7 +249,7 @@ degenerate and would report only that the average is the outcome.
 Both strategies exceeded treat-all at every threshold probability. The gap of about
 0.005 in net benefit is the price of the transition bands, and it appears in the
 same place the graded output is produced: at the boundary. That is a cost, not a
-benefit, and it is stated here rather than buried.
+benefit, and it is stated here rather than buried. Table 5a collects these figures.
 
 ## 4.7 Decision analysis against self-reported hearing
 
@@ -266,7 +266,7 @@ plausible range (Figure 5). The index was slightly lower at a 10% threshold
 net benefit. Categorical net reclassification was −0.010 (95% CI −0.060
 to 0.039), with −0.013 among participants who reported difficulty and
 0.003 among those who did not: no reclassification advantage in either
-direction. Continuous net reclassification was −0.309 (−0.430 to
+direction (Table 5b, Table 6). Continuous net reclassification was −0.309 (−0.430 to
 −0.191), favouring the average, which reflects how finely the continuous
 average tracks reported difficulty rather than any loss of clinical ground.
 
@@ -354,6 +354,7 @@ The self-reported criterion has its own limits. It is a single question answered
 it conflates hearing difficulty with its social consequences, and it was not the
 outcome the model was built for; a study powered on a patient-important endpoint
 could still find a difference the present analysis cannot exclude.
+
 ## 5.8 Generalisability and future directions
 
 Additional inputs can be accommodated by adding membership functions and rules, and a calculator with a REST API for EHR integration has been deployed for evaluation. Future work will validate the system prospectively, explore neuro-fuzzy approaches such as ANFIS [@jang1993] that learn rule parameters while remaining interpretable, and test whether the graded index improves on the crisp grade in predicting speech-in-noise performance or hearing-aid outcomes.

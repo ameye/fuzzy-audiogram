@@ -155,7 +155,8 @@ the BSPC package and adding a decision analysis plus TRIPOD+AI / PROBAST+AI
 reporting. The AIIM package is in [`manuscript/aiim/`](manuscript/aiim/):
 
 ```bash
-python scripts/aiim_build.py             # manuscript_aiim.qmd + Highlights
+python scripts/aiim_build.py                  # manuscript_aiim.qmd + Highlights
+python scripts/build_reading_copy_aiim.py     # Reading_Copy.pdf: figures and tables inline
 ```
 
 The earlier **Biomedical Signal Processing and Control** package, and the scripts
