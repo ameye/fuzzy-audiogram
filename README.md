@@ -150,9 +150,16 @@ fuzzy-audiogram/
 
 ## 📚 Manuscript
 
-The manuscript is prepared for **Biomedical Signal Processing and Control**
-(Elsevier). The submission package, and the scripts that build and verify it,
-are in [`bspc/`](bspc/):
+The current target is **Artificial Intelligence in Medicine** (Elsevier), built from
+the BSPC package and adding a decision analysis plus TRIPOD+AI / PROBAST+AI
+reporting. The AIIM package is in [`manuscript/aiim/`](manuscript/aiim/):
+
+```bash
+python scripts/aiim_build.py             # manuscript_aiim.qmd + Highlights
+```
+
+The earlier **Biomedical Signal Processing and Control** package, and the scripts
+that build and verify it, remain in [`bspc/`](bspc/):
 
 ```bash
 python3 bspc/build_bspc.py               # manuscript, highlights, cover letter
@@ -160,6 +167,23 @@ python3 bspc/make_supplementary_bspc.py  # Table S1, Table S2, Figure S1
 python3 bspc/make_figures_bspc.py        # 600 dpi TIFF artwork
 python3 bspc/verify_bspc.py              # 40 journal-compliance checks
 ```
+
+### Decision analysis
+
+Agreement statistics cannot show that a graded output changes a decision, so two
+analyses answer that question, and both are reported:
+
+```bash
+python scripts/dca_nri.py --cohort clark     # net benefit + NRI against the reference grade
+python scripts/dca_nri.py --cohort who2021   # same, WHO 2021 schema
+python scripts/dca_nri_external.py           # net benefit + NRI against self-reported hearing
+```
+
+The first is circular by construction — the reference grade is a threshold of PTA-4,
+so the average scores a perfect AUROC — and the manuscript says so. The second uses a
+criterion neither index defines (NHANES self-rated hearing, AUQ054/AUQ130), at person
+level, with participant-level bootstrap intervals. Results land in
+`data/output_participant/dca_nri*.json` and `figures/fig_dca_*.pdf`.
 
 `bspc/verify_bspc.py` encodes the journal's requirements — abstract length,
 keyword count, highlight character limits, section numbering, reference

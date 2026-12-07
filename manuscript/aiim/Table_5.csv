@@ -1,0 +1,4 @@
+Criterion,N,Events,Prevalence,AUROC FAI,AUROC FAI 95% CI,AUROC PTA-4,NRI categorical,NRI 95% CI,NB FAI,NB PTA-4,Threshold
+"Reference grade, ears: any loss (PTA-4 > 25 dB)",3913,427,0.109,0.989,0.986–0.991,1.0,-0.171,-0.203–-0.140,0.1042,0.1091,0.1
+"Reference grade, ears: moderate or worse (PTA-4 > 40 dB)",3913,117,0.03,0.998,0.997–0.999,1.0,-0.169,-0.239–-0.105,0.0265,0.0299,0.1
+"Self-reported difficulty, persons (AUQ054/AUQ130 ≥ 3)",1962,297,0.151,0.729,0.697–0.763,0.744,-0.01,-0.060–0.039,0.0323,0.0283,0.3
