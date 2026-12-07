@@ -1,0 +1,229 @@
+{
+ "Applied Soft Computing": {
+  "sjr": [
+   1.456,
+   "Q1",
+   "2025"
+  ],
+  "ranks": [],
+  "publisher": "Elsevier B.V."
+ },
+ "Artificial Intelligence in Medicine": {
+  "sjr": [
+   1.659,
+   "Q1",
+   "2025"
+  ],
+  "ranks": [],
+  "publisher": "Elsevier B.V."
+ },
+ "Artificial Intelligence Review": {
+  "sjr": [
+   3.638,
+   "Q1",
+   "2025"
+  ],
+  "ranks": [],
+  "publisher": "Springer Netherlands"
+ },
+ "BMC Medical Informatics and Decision Making": {
+  "sjr": [
+   1.224,
+   "Q1",
+   "2025"
+  ],
+  "ranks": [],
+  "publisher": "BioMed Central Ltd"
+ },
+ "Clinical and Experimental Otorhinolaryngology": {
+  "sjr": [
+   0.91,
+   "Q1",
+   "2024"
+  ],
+  "ranks": [],
+  "publisher": "Korean Society of Otolaryngology"
+ },
+ "Computer Methods and Programs in Biomedicine": {
+  "sjr": [
+   1.233,
+   "Q1",
+   "2025"
+  ],
+  "ranks": [],
+  "publisher": "Elsevier Ireland Ltd"
+ },
+ "Computers in Biology and Medicine": {
+  "sjr": [
+   1.375,
+   "Q1",
+   "2025"
+  ],
+  "ranks": [
+   "Health Informatics Q1 18/168 2025"
+  ],
+  "publisher": "Elsevier Ltd"
+ },
+ "Digital Health": {
+  "sjr": [
+   0.991,
+   "Q1",
+   "2025"
+  ],
+  "ranks": [],
+  "publisher": "SAGE Publications Inc."
+ },
+ "Engineering Applications of Artificial Intelligence": {
+  "sjr": [
+   1.782,
+   "Q1",
+   "2025"
+  ],
+  "ranks": [],
+  "publisher": "Elsevier Ltd"
+ },
+ "European Archives of Oto-Rhino-Laryngology": {
+  "sjr": [
+   0.787,
+   "Q1",
+   "2025"
+  ],
+  "ranks": [],
+  "publisher": "Springer Science and Business Media Deutschland GmbH"
+ },
+ "Expert Systems with Applications": {
+  "sjr": [
+   1.939,
+   "Q1",
+   "2025"
+  ],
+  "ranks": [],
+  "publisher": "Elsevier Ltd"
+ },
+ "Fuzzy Sets and Systems": {
+  "sjr": [
+   0.72,
+   "Q1",
+   "2025"
+  ],
+  "ranks": [],
+  "publisher": "Elsevier B.V."
+ },
+ "Health Informatics Journal": {
+  "sjr": [
+   0.596,
+   "Q3",
+   "2025"
+  ],
+  "ranks": [],
+  "publisher": "SAGE Publications Ltd"
+ },
+ "Hearing Research": {
+  "sjr": [
+   0.891,
+   "Q2",
+   "2025"
+  ],
+  "ranks": [],
+  "publisher": "Elsevier B.V."
+ },
+ "IEEE Journal of Biomedical and Health Informatics": {
+  "sjr": [
+   1.624,
+   "Q1",
+   "2025"
+  ],
+  "ranks": [],
+  "publisher": "Institute of Electrical and Electronics Engineers Inc."
+ },
+ "IEEE Transactions on Fuzzy Systems": {
+  "sjr": null,
+  "ranks": [
+   "Applied Mathematics Q1 13/683 2025"
+  ],
+  "publisher": "Institute of Electrical and Electronics Engineers Inc."
+ },
+ "International Journal of Fuzzy Systems": {
+  "sjr": [
+   0.714,
+   "Q2",
+   "2024"
+  ],
+  "ranks": [],
+  "publisher": "Springer International Publishing AG"
+ },
+ "International Journal of Medical Informatics": {
+  "sjr": [
+   1.278,
+   "Q1",
+   "2025"
+  ],
+  "ranks": [],
+  "publisher": "Elsevier Ireland Ltd"
+ },
+ "Journal of Medical Systems": {
+  "sjr": [
+   1.299,
+   "Q1",
+   "2025"
+  ],
+  "ranks": [],
+  "publisher": "Springer"
+ },
+ "Knowledge-Based Systems": {
+  "sjr": [
+   1.753,
+   "Q1",
+   "2025"
+  ],
+  "ranks": [],
+  "publisher": "Elsevier B.V."
+ },
+ "Laryngoscope": {
+  "sjr": [
+   1.029,
+   "Q1",
+   "2024"
+  ],
+  "ranks": [],
+  "publisher": "Wiley-Blackwell"
+ },
+ "Methods of Information in Medicine": {
+  "sjr": [
+   0.593,
+   "Q1",
+   "2025"
+  ],
+  "ranks": [
+   "Advanced and Specialized Nursing Q1 10/74 2025"
+  ],
+  "publisher": "Georg Thieme Verlag"
+ },
+ "Neural Computation": {
+  "sjr": [
+   0.829,
+   "Q1",
+   "2024"
+  ],
+  "ranks": [],
+  "publisher": "MIT Press Journals"
+ },
+ "Otology and Neurotology": {
+  "sjr": [
+   0.866,
+   "Q1",
+   "2024"
+  ],
+  "ranks": [],
+  "publisher": "Lippincott Williams and Wilkins"
+ },
+ "Trends in Hearing": {
+  "sjr": [
+   1.089,
+   "Q1",
+   "2025"
+  ],
+  "ranks": [],
+  "publisher": "SAGE Publications Inc."
+ }
+}
