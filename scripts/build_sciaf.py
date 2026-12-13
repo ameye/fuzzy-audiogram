@@ -47,7 +47,7 @@ MAE = f"{V['mae_grade']:.3f}"
 
 HEADER = f"""# A Mamdani fuzzy inference framework for graded pure-tone audiometric classification: development, validation, and open-source implementation {{.unnumbered}}
 
-Sanyaolu A. Ameye^a,b,\\*^ and [FILL: Dr Ayodele, full name and degrees]^a^
+Sanyaolu A. Ameye^a,b,\\*^ and Samuel Oluyomi Ayodele^a^
 
 ^a^Department of Otorhinolaryngology, Obafemi Awolowo University Teaching Hospitals Complex, Ile-Ife, Nigeria
 
@@ -103,7 +103,7 @@ The external cohort has limits of its own. It was a single centre, retrospective
 
 ETHICS = """## Ethics statement
 
-The NHANES component is a secondary analysis of de-identified data released for public use and required no ethics approval. The OAUTHC component was approved by the Ethics and Research Committee of Obafemi Awolowo University Teaching Hospitals Complex (reference [FILL: approval number], [FILL: date]) under a waiver of informed consent for the retrospective use of archived records, consistent with the National Health Research Ethics Committee of Nigeria code for research on de-identified records. Data were de-identified at extraction, no key linking the analysis file to a patient record was created, and all analysis was performed on the de-identified extract."""
+The NHANES component is a secondary analysis of de-identified data released for public use and required no ethics approval. The OAUTHC component was approved by the Ethics and Research Committee of Obafemi Awolowo University Teaching Hospitals Complex, a committee registered with the National Health Research Ethics Committee of Nigeria (NHREC/17/03/2021) and with the Office for Human Research Protections (IRB/IEC/0004553). The clearance certificate is protocol ERC/2026/10/25, final determination made on 22 October 2026, valid for twelve months from that date to 21 October 2027, and covers the retrospective analysis of archived clinical audiometry from the department. The protocol requested a waiver of informed consent for the use of existing records, no patient was contacted and no clinical procedure was performed. Data were de-identified at extraction, no key linking the analysis file to a patient record was created, and all analysis was performed on the de-identified extract."""
 
 DATA_AVAIL_ADD = """ The OAUTHC audiograms are hospital patient records and are not available for sharing. The de-identified extract is held under the ethics approval above; requests require the approval of the OAUTHC Ethics and Research Committee."""
 
@@ -126,7 +126,7 @@ CAPTIONS = {
 
 DECL = """# CRediT authorship contribution statement {.unnumbered}
 
-**Sanyaolu A. Ameye:** Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing - original draft, Writing - review and editing, Visualization. **[FILL: Dr Ayodele - confirm the CRediT roles actually performed, for example Data curation, Investigation, Writing - review and editing.]**
+**Sanyaolu A. Ameye:** Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing - original draft, Writing - review and editing, Visualization. **Samuel Oluyomi Ayodele:** Data curation, Investigation, Resources, Writing - review and editing.
 
 # Acknowledgements {.unnumbered}
 

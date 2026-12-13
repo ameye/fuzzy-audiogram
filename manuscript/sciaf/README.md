@@ -78,18 +78,27 @@ that does not survive a check is worse than paying the full APC.
 - `Cover_Letter.md` — leads with the negative finding and now with the external validation.
 - `references_sciaf.bib`, `elsevier-vancouver.csl`.
 
-## Six placeholders, all of them author-supplied
+## Outstanding before upload
 
-1. Dr Ayodele's full name and degrees.
-2. The OAUTHC extraction window, first month and year.
-3. The OAUTHC extraction window, last month and year.
-4. The ethics approval number.
-5. The ethics approval date.
-6. Dr Ayodele's CRediT roles, which must be the roles he actually performed.
+**Two placeholders remain**: the extraction window at each end of 2026. Everything else is filled.
 
-Nothing else in the manuscript needs a decision from the author. The ethics reference matters most:
-the manuscript currently states that approval was granted, which is what the submission must be able
-to support, and an approval that does not exist should change that sentence rather than the number.
+- **Second author:** Samuel Oluyomi Ayodele, name taken from the ERC clearance certificate rather
+  than from the byline of earlier papers, where the surname appears as Adeyemo. Degrees are omitted
+  because Elsevier's byline does not carry them; add them only if he wants them there.
+- **Ethics:** ERC/2026/10/25, final determination 22 October 2026, valid twelve months to 21 October
+  2027, on a committee registered nationally (NHREC/17/03/2021) and internationally
+  (IRB/IEC/0004553). The certificate is filed at `ethics/OAUTHC_ERC_clearance_ERC-2026-10-25.pdf`.
+- **CRediT for the second author:** Data curation, Investigation, Resources, Writing - review and
+  editing. Conceptualisation is reserved for the first author, as instructed. To be edited by the
+  author before submission.
+
+### The certificate names one investigator
+
+The clearance certificate names **Dr Samuel Oluyomi Ayodele** alone as investigator. The submission
+names two authors. Whether the first author is on the approved protocol, or is using data supplied
+under the investigator's approval, has to be settled before upload: an ethics statement that
+disagrees with the certificate is the sort of thing a careful editor checks. If the protocol's
+investigator list was amended, the amended letter should be filed beside the certificate.
 
 ## Two bibliography entries are unused
 
