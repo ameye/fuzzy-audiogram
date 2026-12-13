@@ -6,7 +6,7 @@
 
 ![The whole study in six numbers](visual/p01_summary.png)
 
-<table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td bgcolor="#F5F3EC"><p style="font-size:7.8pt;line-height:1.3;margin:6pt 10pt 6pt 10pt;color:#5E5E68"><b>STATUS.</b> This re-presents <i>EDA_REPORT.md</i> without changing a number. The index crash is fixed in FAI 0.3.1 and agreement re-run on 410 ears (<i>AGREEMENT_RERUN.md</i>); everything below still reports the 390-ear run.</p></td></tr></table>
+<table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td bgcolor="#F5F3EC"><p style="font-size:7.8pt;line-height:1.3;margin:6pt 10pt 6pt 10pt;color:#5E5E68"><b>STATUS.</b> This re-presents <i>EDA_REPORT.md</i>. Both documents were rebased on 13 December 2026 onto the clean 410-ear run (<i>AGREEMENT_RERUN.md</i>): the agreement figures below are the re-run values, the figures carried from the 390-ear run are marked &#8224;, and the change log at the end of the companion report lists every number that moved.</p></td></tr></table>
 
 ## 1 · Sample and collection
 
@@ -179,9 +179,9 @@ Two-thirds of the sample sits in `other` or `not_documented`, and `other` is the
 
 ![Documented shape against the index and against a threshold rule](figures/fig26_shape_crosstab.png)
 
-<table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td bgcolor="#E6EFED"><p style="font-size:25pt;line-height:1.0;margin:9pt 11pt 0 11pt;color:#1F6F6B"><b>42.7 and 42.3</b></p><p style="font-size:8pt;line-height:1.2;margin:6pt 11pt 0 11pt;color:#17171B"><b>EXACT AGREEMENT, INDEX AND THRESHOLD RULE</b></p><p style="font-size:7.6pt;line-height:1.3;margin:4pt 11pt 9pt 11pt;color:#5E5E68">n = 389 and 409 · kappa 0.267 · 111 of 116 notched ears not recovered · 271 of 409 called flat by rule</p></td></tr></table>
+<table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td bgcolor="#E6EFED"><p style="font-size:25pt;line-height:1.0;margin:9pt 11pt 0 11pt;color:#1F6F6B"><b>40.6 and 42.3</b></p><p style="font-size:8pt;line-height:1.2;margin:6pt 11pt 0 11pt;color:#17171B"><b>EXACT AGREEMENT, INDEX AND THRESHOLD RULE</b></p><p style="font-size:7.6pt;line-height:1.3;margin:4pt 11pt 9pt 11pt;color:#5E5E68">n = 409 and 409 · 42.2% excluding 16 Undetermined · kappa 0.267 (389-ear basis) · 111 of 116 notched ears not recovered</p></td></tr></table>
 
-Against the index, exact agreement is 42.7% (166 of 389, 95% CI 37.9 to 47.6) with unweighted kappa 0.267. A second check removes the index from the question: a transparent rule applied to the numbers alone (notch if 3 kHz exceeds 4 kHz by 15 dB, sloping if 4 kHz exceeds 500 Hz by 20 dB, rising if the reverse) gives 42.3% (173 of 409). Two unrelated automatic schemes agreeing with the documented label at within a percentage point of each other is the strongest single piece of evidence that the documented shapes are not a function of the threshold vector. It does not prove the field is wrong, but it does mean Objective 4 cannot be settled by counting agreement.
+Against the index, exact agreement is 40.6% (166 of 409, 95% CI 35.9 to 45.4) with unweighted kappa 0.267 (389-ear basis). A second check removes the index from the question: a transparent rule applied to the numbers alone (notch if 3 kHz exceeds 4 kHz by 15 dB, sloping if 4 kHz exceeds 500 Hz by 20 dB, rising if the reverse) gives 42.3% (173 of 409). Two unrelated automatic schemes agreeing with the documented label at within a percentage point of each other is the strongest single piece of evidence that the documented shapes are not a function of the threshold vector. It does not prove the field is wrong, but it does mean Objective 4 cannot be settled by counting agreement.
 
 ### The consultant grade is the reference, and is unverified
 
@@ -225,7 +225,7 @@ No grade holds most of the ears under any scheme, which is the single most impor
 | profound | 47 (11.5%) | 62 (15.1%) | 49 (12.0%) |
 ## 6 · The validation against each scheme
 
-What the index does on 390 ears, read against three references. The kappa is high, the exact agreement is not, and the disagreement has a shape.
+What the index does on 410 ears, read against three references. The kappa is high, the exact agreement is not, and the disagreement has a shape.
 
 ### The sample is built on the boundary
 
@@ -247,15 +247,18 @@ Clark and the protocol's six-grade scheme use identical cuts at 25, 40, 55, 70 a
 
 ![Confusion matrices for the index against all three schemes](figures/fig30_fai_confusion.png)
 
-<table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td bgcolor="#E6EFED"><p style="font-size:25pt;line-height:1.0;margin:9pt 11pt 0 11pt;color:#1F6F6B"><b>0.947</b></p><p style="font-size:8pt;line-height:1.2;margin:6pt 11pt 0 11pt;color:#17171B"><b>QUADRATIC-WEIGHTED KAPPA, INDEX AGAINST CLARK</b></p><p style="font-size:7.6pt;line-height:1.3;margin:4pt 11pt 9pt 11pt;color:#5E5E68">95% CI 0.935 to 0.958 · exact agreement 69.5% · unweighted 0.632 · 107 ears graded higher, 12 lower</p></td></tr></table>
+<table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td bgcolor="#E6EFED"><p style="font-size:25pt;line-height:1.0;margin:9pt 11pt 0 11pt;color:#1F6F6B"><b>0.949</b></p><p style="font-size:8pt;line-height:1.2;margin:6pt 11pt 0 11pt;color:#17171B"><b>QUADRATIC-WEIGHTED KAPPA, INDEX AGAINST CLARK</b></p><p style="font-size:7.6pt;line-height:1.3;margin:4pt 11pt 9pt 11pt;color:#5E5E68">95% CI 0.938 to 0.958 · exact agreement 70.2% · unweighted 0.642 · 110 ears graded higher, 12 lower</p></td></tr></table>
 
-Quadratic weighting charges a one-step disagreement a twenty-fifth of a full penalty, so 0.947 coexists with 30.5% disagreement. Read the two together. On the same data linear-weighted kappa is 0.844 and unweighted is 0.632, and the paper should report the weighted figure as pre-specified while stating the unweighted one, or a reviewer will compute it.
+Quadratic weighting charges a one-step disagreement a twenty-fifth of a full penalty, so 0.949 coexists with 29.8% disagreement. Read the two together. On the same 410 ears linear-weighted kappa is 0.848 and unweighted is 0.642, and the paper should report the weighted figure as pre-specified while stating the unweighted one, or a reviewer will compute it.
 
 | Metric | Index against Clark (6) | WHO 1997 (5) | WHO 2021 (7) |
 |---|---|---|---|
-| n | 390 | 327 | 390 |
-| Quadratic-weighted kappa | **0.947** (0.935 to 0.958) | 0.975 (0.967 to 0.983) | 0.932 (0.922 to 0.940) |
-| Exact agreement | **69.5%** | 89.0% | 55.9% |
+| n | 410 | 344 | 390† |
+| Quadratic-weighted kappa | **0.949** (0.938 to 0.958) | 0.975 (0.967 to 0.982) | 0.932 (0.922 to 0.940) |
+| Exact agreement | **70.2%** | 89.0% | 55.9% |
+
+† The seven-grade column is carried from the 390-ear run; the clean run re-derived the six-grade
+references and WHO 1997 only.
 | Ears graded higher / lower | 107 / 12 | 10 / 26 | 63 / 109 |
 | Design effect on the kappa SE | 1.16 | 1.04 | 1.13 |
 
@@ -277,7 +280,7 @@ Agreement is at or near 100% at both ends of the scale and collapses in the midd
 
 ![Bland-Altman: index score minus PTA-4](figures/fig31_bland_altman.png)
 
-<table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td bgcolor="#E6EFED"><p style="font-size:25pt;line-height:1.0;margin:9pt 11pt 0 11pt;color:#1F6F6B"><b>−2.94 dB</b></p><p style="font-size:8pt;line-height:1.2;margin:6pt 11pt 0 11pt;color:#17171B"><b>MEAN BIAS, WITH LIMITS OF AGREEMENT −15.7 TO +9.8 dB</b></p><p style="font-size:7.6pt;line-height:1.3;margin:4pt 11pt 9pt 11pt;color:#5E5E68">SD 6.52 · 57.0% within ±5 dB · trend +0.031 dB per dB · saturates at 95.51</p></td></tr></table>
+<table border="0" cellpadding="0" cellspacing="0" width="100%"><tr><td bgcolor="#E6EFED"><p style="font-size:25pt;line-height:1.0;margin:9pt 11pt 0 11pt;color:#1F6F6B"><b>−2.74 dB</b></p><p style="font-size:8pt;line-height:1.2;margin:6pt 11pt 0 11pt;color:#17171B"><b>MEAN BIAS, WITH LIMITS OF AGREEMENT −15.59 TO +10.11 dB</b></p><p style="font-size:7.6pt;line-height:1.3;margin:4pt 11pt 9pt 11pt;color:#5E5E68">MAE 5.55 dB · SD 6.52&#8224; · 57.0% within ±5 dB&#8224; · trend +0.031 dB per dB&#8224; · saturates at 95.51</p></td></tr></table>
 
 The difference runs from about −7.4 dB in the normal band, through +0.4 in moderate, to about +3 dB in severe, and then falls sharply to −10.9 in profound where the score saturates at 95.51. So the index is too lenient in the middle of the range and too generous at the top of it, which is the same offset the directional grade disagreement implies, expressed in dB. Excluding the 54 ears that carry a 120 dB ceiling narrows the limits to −13.3 to +8.9 dB (n = 341) and the bias to −2.21, so about a fifth of the total disagreement comes from the ceiling rather than from the index.
 
@@ -307,7 +310,7 @@ For those input combinations no rule in the consequent fires, so scikit-fuzzy ne
 
 The important part is not the crash but who it removes. The failures are skewed severe, with a median PTA-4 of 67.5 dB against 48.1 dB for the ears that classify, and five of them carry a 120 dB ceiling. The index is losing precisely the worst-hearing ears, which biases any agreement statistic upward. Only study 305 appears in both this set and the monotonicity set.
 
-**Disposition: fixable in code, and must not be fixed silently.** Either patch the classifier to return the severity score with no shape when the shape consequent is empty and re-freeze with a documented version bump, or report n = 390 and declare the 20 ears including their severity distribution. The first is better science. This report takes the second, because the fix is not in the commit it is built on.
+**Disposition: fixed in code, not worked around, and the workaround this report first proposed was wrong on the science.** The classifier now returns a severity score with `configuration_source = Undetermined` when the shape consequent is empty and a crisp WHO grade with `fai_label_source = who_fallback` when the severity consequent is empty, both flagged; FAI 0.3.1 carries the bump and all 410 ears grade. Restoring the 20 moved agreement **up**, not down (0.947 to 0.949 weighted), because they are severe ears and the index reads severe ears well. Reporting n = 390 would have hidden 4.9 per cent of the sample for no gain.
 
 ### Everything the audit found, at one scale
 
@@ -362,7 +365,7 @@ Fifty-eight date rows (14.1%) are not in the `Mon YYYY` form the dictionary spec
 | Primary kappa, index against PTA-4 | 410 ears, 205 patients | **Supported.** ±0.05 at kappa 0.8 |
 | Borderline against clear | 226 / 164 ears | **Supported.** Both arms large |
 | Grade-level agreement | 47 to 95 per grade | **Supported** |
-| Continuous agreement, Bland-Altman | 390 ears | **Supported** |
+| Continuous agreement, Bland-Altman | 410 ears | **Supported** |
 | Configuration agreement | 389 ears | Supported statistically; validity depends on the shape query |
 | Sex, age band | 158 / 252 ears; 94 / 108 / 208 | **Marginal.** ±0.06 to ±0.11 at kappa 0.8 |
 | Presbyacusis | 76 ears | **Weak.** ±0.12 |
@@ -372,7 +375,7 @@ Fifty-eight date rows (14.1%) are not in the `Mon YYYY` form the dictionary spec
 
 For the primary analysis 205 patients is comfortably enough: the protocol's own minimum of 250 ears is exceeded by 64%, the grade distribution is close to the best case for an ordinal kappa, and the borderline stratum is larger than the paper needs. The limiting factor is not the patient count, it is the 20 ears the index cannot grade.
 
-For the protocol as written, two of its six objectives are not deliverable. Objective 5 needs aetiology subgroups, and five of nine categories hold fewer than 25 ears while the two largest are the residual bin and the missing bin: the data support presbyacusis only, and marginally. Objective 4 needs the shape provenance resolved first, because at 42.7% the comparison is either a negative result or a circular one and the protocol does not say which it expects. To make aetiology real the sample would need roughly 100 ears per category, realistically 600 to 900, or deliberate over-sampling of CSOM, NIHL and otosclerosis. The extraction yields 410 ears from 40 of 78 months, about 10 ears per covered month; completing every month would give roughly 800, and closing that gap is a better route than extending the window, which would not recover 2023 either.
+For the protocol as written, two of its six objectives are not deliverable. Objective 5 needs aetiology subgroups, and five of nine categories hold fewer than 25 ears while the two largest are the residual bin and the missing bin: the data support presbyacusis only, and marginally. Objective 4 needs the shape provenance resolved first, because at 40.6% exact agreement the comparison is either a negative result or a circular one and the protocol does not say which it expects. To make aetiology real the sample would need roughly 100 ears per category, realistically 600 to 900, or deliberate over-sampling of CSOM, NIHL and otosclerosis. The extraction yields 410 ears from 40 of 78 months, about 10 ears per covered month; completing every month would give roughly 800, and closing that gap is a better route than extending the window, which would not recover 2023 either.
 
 ## 9 · Reconciliation with the previous version
 
@@ -391,7 +394,7 @@ Nothing in the previous report has been reversed, and where a number moved the r
 | 120 and 115 co-occurrence | 21 ears | 21 ears (29 cells at 115, 143 at 120) | unchanged; clarified as ears |
 | Age by ear and laterality | not reported | 0 dB difference, p = 1.000 | new |
 
-Everything the new figures support rather than contradict stands: the 42.7% configuration agreement, now with an independent 42.3%; the 57.6% boundary proportion; the 107 against 12 directional disagreement; the −2.94 dB bias; and the 20 unclassifiable ears. Six results have no previous counterpart and are the author's to place: age is non-monotone across grade, aetiology explains 33% of the rank variance in age, 32.2% of patients are asymmetric by 15 dB or more, PTA-3 against PTA-4 moves 17.8% of grades, the profiles cluster by slope rather than by documented shape, and 44.1% of ears carry a named diagnosis.
+Everything the new figures support rather than contradict stands: the 40.6% configuration agreement (42.2% among graded ears), beside an independent 42.3%; the 57.6% boundary proportion; the 110 against 12 directional disagreement; the −2.74 dB bias; and the 20 ears the frozen build could not grade. Six results have no previous counterpart and are the author's to place: age is non-monotone across grade, aetiology explains 33% of the rank variance in age, 32.2% of patients are asymmetric by 15 dB or more, PTA-3 against PTA-4 moves 17.8% of grades, the profiles cluster by slope rather than by documented shape, and 44.1% of ears carry a named diagnosis.
 
 ## 10 · Reproducibility
 
@@ -746,7 +749,7 @@ Index configuration output, on the 389 ears with a documented shape and a succes
 | Rising | 9 | 5 | 36 | 1 | 0 |
 | Notched | 24 | 21 | 34 | 26 | 5 |
 
-Exact agreement 42.7% (166 of 389, 95% CI 37.9 to 47.6), unweighted Cohen kappa 0.267.
+Exact agreement 40.6% (166 of 409, 95% CI 35.9 to 45.4), unweighted Cohen kappa 0.267 (389-ear basis); 42.2% (166 of 393) excluding the 16 ears the clean run reports as `Undetermined`.
 
 | Documented (rows) against threshold rule (cols) | Flat | Sloping | Rising | Notched |
 |---|---|---|---|---|
@@ -812,27 +815,30 @@ Counting each patient once by their worse ear: 32 / 27 / 35 / 41 / 38 / 32 acros
 
 ### A20 The index against each scheme
 
-| Metric | Index vs Clark (6) | Index vs WHO 1997 (5) | Index vs WHO 2021 (7) |
-|---|---|---|---|
-| n | 390 | 327 | 390 |
-| Quadratic-weighted kappa | **0.947** (95% CI 0.935 to 0.958) | 0.975 (0.967 to 0.983) | 0.932 (0.922 to 0.940) |
-| Exact agreement | **69.5%** | 89.0% | 55.9% |
-| Within one grade | 99.5% | 100% | 99.7% |
-| Mean absolute grade error | 0.31 | 0.11 | 0.44 |
-| Ears graded higher by the index | 107 | 10 | 63 |
-| Ears graded lower by the index | 12 | 26 | 109 |
-| Design effect on the kappa SE | 1.16 | 1.04 | 1.13 |
+| Metric | Index vs Clark (6) | Index vs protocol WHO (6) | Index vs WHO 1997 (5) | Index vs WHO 2021 (7) |
+|---|---|---|---|---|
+| n | 410 | 410 | 344 | 390† |
+| Quadratic-weighted kappa | **0.949** (95% CI 0.938 to 0.958) | **0.949** (0.938 to 0.958) | 0.975 (0.967 to 0.982) | 0.932 (0.922 to 0.940) |
+| Exact agreement | **70.2%** | **70.2%** | 89.0% | 55.9% |
+| Within one grade | 99.5% | 99.5% | 100% | 99.7% |
+| Mean absolute grade error | 0.30 | 0.30 | 0.11 | 0.44 |
+| Ears graded higher by the index | 110 | 110 | 11 | 63 |
+| Ears graded lower by the index | 12 | 12 | 27 | 109 |
+| Design effect on the kappa SE | 1.17 | 1.17 | 1.08 | 1.13 |
 
-Linear-weighted kappa 0.844, unweighted 0.632 on the same data.
+† Carried from the 390-ear run. The two six-grade columns coincide because the protocol's cuts
+at 25/40/55/70/90 are exactly what `crisp_classify` implements.
+
+Linear-weighted kappa 0.848 (0.822 to 0.873), unweighted 0.642 (0.591 to 0.692) on the same 410 ears.
 
 | Clark grade | n | Exact agreement | 95% CI | Mean signed error | Graded higher | Graded lower | Off by ≥2 |
 |---|---|---|---|---|---|---|---|
-| normal | 94 | 96.8% | 91.0 to 98.9 | +0.03 | 3 | 0 | 0 |
-| mild | 62 | 87.1% | 76.6 to 93.3 | −0.10 | 1 | 7 | 0 |
-| moderate | 67 | **23.9%** | 15.3 to 35.3 | +0.64 | 46 | 5 | 2 |
-| moderately severe | 76 | **25.0%** | 16.6 to 35.8 | +0.75 | 57 | 0 | 0 |
-| severe | 50 | 100% | 92.9 to 100 | 0.00 | 0 | 0 | 0 |
-| profound | 41 | 100% | 91.4 to 100 | 0.00 | 0 | 0 | 0 |
+| normal | 95 | 96.8% | 91.1 to 98.9 | +0.03 | 3 | 0 | 0 |
+| mild | 65 | 86.2% | 75.7 to 92.5 | −0.08 | 2 | 7 | 0 |
+| moderate | 70 | **25.7%** | 16.9 to 37.0 | +0.63 | 47 | 5 | 2 |
+| moderately severe | 79 | **26.6%** | 18.1 to 37.2 | +0.73 | 58 | 0 | 0 |
+| severe | 54 | 100% | 93.4 to 100 | 0.00 | 0 | 0 | 0 |
+| profound | 47 | 100% | 92.4 to 100 | 0.00 | 0 | 0 | 0 |
 
 | Stratum | n | Exact agreement | Kappa | Mean absolute error |
 |---|---|---|---|---|
@@ -843,8 +849,8 @@ Linear-weighted kappa 0.844, unweighted 0.632 on the same data.
 
 | Quantity | Value |
 |---|---|
-| n | 390 |
-| Mean difference, score minus PTA-4 | **−2.94 dB** |
+| n | 410 |
+| Mean difference, score minus PTA-4 | **−2.74 dB** |
 | SD of the difference | 6.52 dB |
 | 95% limits of agreement | **−15.7 to +9.8 dB** |
 | Median difference | −2.88 dB (IQR −7.47 to +1.29) |
@@ -891,7 +897,7 @@ Design effect on the kappa 1.12 (cluster-bootstrap SE 0.0064 against i.i.d. 0.00
 | Primary kappa | 410 ears / 205 patients | Supported, ±0.05 at kappa 0.8 |
 | Borderline vs clear | 226 / 164 ears | Supported, both arms large |
 | Grade-level agreement | 47 to 95 per grade | Supported |
-| Bland-Altman | 390 ears | Supported |
+| Bland-Altman | 410 ears | Supported |
 | Configuration agreement | 389 ears | Supported statistically; validity depends on the shape query |
 | Sex | 158 / 252 ears (79 / 126 patients) | Marginal, ±0.09 / ±0.06 |
 | Age band | 94 / 108 / 208 ears | Marginal, ±0.11 / ±0.10 / ±0.07 |

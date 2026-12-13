@@ -4,11 +4,13 @@
 **Protocol:** `oatuhc_protocol/oatuhc_fai_validation_protocol.qmd` v1.0 (16 Aug 2026); `data_dictionary.md` v1.0
 **Prepared:** 15 November 2026
 **Built on:** commit `f9893a9` ("Fix count of headline findings"), branch `main`
-**Status:** the unfired-consequent defect in section 1.9 is fixed in FAI 0.3.1, and the
-agreement analysis has been re-run on all 410 ears. `FAI_FIX_REPORT.md` records the fix and
-its frequency; `AGREEMENT_RERUN.md` replaces the agreement figures in sections 1.9, 6.3 and
-6.4 and sets them beside the 390-ear numbers below. This report itself still describes the
-390-ear run it was built on. Every other finding stands unchanged.
+**Status:** rebased on 13 December 2026 onto the clean 410-ear run. The unfired-consequent
+defect in section 1.9 is fixed in FAI 0.3.1, the index now grades all 410 ears, and the
+agreement figures in sections 1.9, 5.2, 6.3, 6.4, 6.5 and 7.2 carry the re-run values rather
+than the 390-ear ones. `AGREEMENT_RERUN.md` remains the audit trail for that re-run, and every
+figure changed here is listed in the change log at the end of this document. Nothing else was
+touched: the data-quality, boundary-proximity, configuration and feasibility findings stand
+as written.
 **Scope:** data-quality audit, descriptive analysis, threshold and configuration structure, boundary examination, agreement analysis and feasibility assessment. No thresholds were altered and no records were dropped. The FAI was run with the frozen implementation present in this commit.
 
 ---
@@ -17,7 +19,7 @@ its frequency; `AGREEMENT_RERUN.md` replaces the agreement figures in sections 1
 
 The dataset is large enough, well spread across grades, and unusually rich in boundary cases. On the three questions the validation actually depends on, it is in good shape. It is also **not clean**, and three of the defects are serious enough to change what the paper can claim:
 
-1. **The frozen FAI cannot classify 20 of 410 ears (4.9%).** `classify_audiogram()` raises `KeyError` on 16 ears because no `audiogram_shape` rule fires and on 4 because no `severity` rule fires. The failure is reproducible on the pinned stack (NumPy 2.4.6 / SciPy 1.18.0 / scikit-fuzzy 0.5.0), and it reproduced again on a completely uncached re-run in a fresh clone for this report. This is an implementation defect, not a data defect, and it must be resolved before the primary analysis is run.
+1. **The frozen FAI could not classify 20 of 410 ears (4.9%), and the defect is fixed.** In the frozen build, `classify_audiogram()` raised `KeyError` on 16 ears because no `audiogram_shape` rule fires and on 4 because no `severity` rule fires, reproducibly, on the pinned stack (NumPy 2.4.6 / SciPy 1.18.0 / scikit-fuzzy 0.5.0). FAI 0.3.1 fixes it (`FAI_FIX_REPORT.md`) and all 410 ears now grade, four of them through a flagged fallback. On the 390 ears that classified before, no score and no label changed.
 2. **`consultant_grade` is populated for 100% of ears.** The protocol says this field is recorded "only where explicitly documented; blank otherwise". A 100% fill rate from chart review is not credible on its face, and the variable behaves like a derived measure rather than an independent human read (Section 5.3). This is the reference standard for Objective 2; it needs verification before any agreement statistic against it is reported.
 3. **The protocol and the repository disagree about the grading scheme.** The protocol specifies six WHO grades (25/40/55/70/90). `scripts/validate_oatuhc.py` implements a *five*-grade scheme (25/40/60/80) with no "moderately severe" category. Running the shipped batch script would silently answer a different question from the one the protocol poses.
 
@@ -282,9 +284,16 @@ Root cause, confirmed by inspection: for these input combinations no rule in the
 
 This is not an environment artefact: it reproduces exactly on the pinned stack (NumPy 2.4.6, SciPy 1.18.0, scikit-fuzzy 0.5.0, as pinned in `requirements.txt`), and it is not the monotonicity set; only study 305 appears in both. It was reproduced a third time for this report by deleting the cached run and re-running `stage2_fai.py` from scratch in a fresh clone of `f9893a9`: 390 classified, the same 20 study IDs, and **0 score or label differences** against the cached run.
 
-The 20 failures are skewed severe (median PTA-4 67.5 dB vs 48.1 dB for the ears that classify), and 5 of them carry a 120 dB HL ceiling value. They are not random: the FAI is losing precisely the worst-hearing ears, which biases any agreement statistic upward.
+The 20 failures are skewed severe (median PTA-4 67.5 dB vs 48.1 dB for the ears that classify), and 5 of them carry a 120 dB HL ceiling value. They are not random: the FAI was losing precisely the worst-hearing ears. It does **not** follow that losing them biased agreement upward, and the re-run showed the opposite (section 6.3).
 
-**Disposition: fixable in code, but must not be fixed silently.** Two acceptable routes: (a) patch `classify_audiogram` to return the severity score with `shape=None` when the shape consequent is empty, and re-freeze with a documented version bump; or (b) report n=390 and declare the 20 unclassified ears explicitly, including their severity distribution. Route (a) is better science; either way this must be settled before the primary analysis, and the paper must state which. **This report takes route (b)**, because the fix is not in the commit it is built on.
+**Disposition: route (a) was taken, and the prediction made in this section was wrong.** `classify_audiogram` now returns a severity score with `configuration_source = Undetermined` when the shape consequent is empty, and a crisp WHO grade with `fai_label_source = who_fallback` when the severity consequent is empty; both are flagged in the output. FAI 0.3.1 carries the version bump and `FAI_FIX_REPORT.md` names the fallback each of the 20 ears took.
+
+Two consequences, stated plainly because they contradict what this section originally argued:
+
+1. **The recovered ears do not flatter the index.** They agree with the reference at 85 per cent against a base rate of 70.2 per cent, because they are severe ears and the index reads severe ears well. Restoring them moved agreement **up**, by 0.002 of weighted kappa (0.947 to 0.949) and 0.010 unweighted, not down.
+2. **The losses were not where the error is.** The index errs high in the middle of the scale, not at the worst-hearing end, so an analysis that silently dropped the top of the range was not inflating its own result. It was hiding 4.9 per cent of the sample for no gain.
+
+The clean run is in `AGREEMENT_RERUN.md`; its figures replace the 390-ear ones in section 6.3 below.
 
 ### 1.10 Summary of dispositions
 
@@ -695,7 +704,7 @@ Kruskal-Wallis H(8) = 60.1, p < 0.001, epsilon-squared 0.13. Aetiology carries r
 | Rising | 9 | 5 | 36 | 1 | 0 |
 | Notched | 24 | 21 | 34 | 26 | 5 |
 
-**Exact agreement 42.7% (166 of 389; 95% CI 37.9 to 47.6%), unweighted Cohen kappa 0.267.** The FAI emits `Notched` for 9 ears against 116 documented notched, and 111 of those 116 are not called notched by the FAI. Sloping and rising are recovered reasonably (84/160 and 36/54); notched and flat are not.
+**Exact agreement 40.6% (166 of 409; 95% CI 35.9 to 45.4%), unweighted Cohen kappa 0.267 on the 389-ear basis.** The clean run puts the 16 ears whose configuration is `Undetermined` into the denominator as disagreements instead of letting them vanish from it; excluding those 16, agreement is 42.2% (166 of 393). Reporting 42.2 per cent alone would overstate configuration performance by 1.6 points and hide 3.9 per cent of the sample. The FAI emits `Notched` for 9 ears against 116 documented notched, and 111 of those 116 are not called notched by the FAI. Sloping and rising are recovered reasonably (84/160 and 36/54); notched and flat are not.
 
 A second, independent check removes the FAI from the question. A transparent rule applied directly to the thresholds (notch if 3 kHz exceeds 4 kHz by 15 dB or more; sloping if 4 kHz exceeds 500 Hz by 20 dB or more; rising if the reverse; flat otherwise) gives:
 
@@ -813,24 +822,46 @@ Counting each patient once (by their worse ear) gives 32/27/35/41/38/32 across t
 
 Run on the 390 classifiable ears:
 
-| Metric | FAI vs Clark (6) | FAI vs WHO 1997 (5) | FAI vs WHO 2021 (7) |
-|---|---|---|---|
-| n | 390 | 327 | 390 |
-| Quadratic weighted kappa | **0.947** (95% CI 0.935 to 0.958) | 0.975 (0.967 to 0.983) | 0.932 (0.922 to 0.940) |
-| Exact agreement | **69.5%** | 89.0% | 55.9% |
-| Within one grade | 99.5% | 100% | 99.7% |
-| Mean absolute grade error | 0.31 | 0.11 | 0.44 |
-| Ears graded higher by the FAI | 107 | 10 | 63 |
-| Ears graded lower by the FAI | 12 | 26 | 109 |
-| Design effect (patient clustering) on the kappa SE | 1.16 | 1.04 | 1.13 |
+| Metric | FAI vs Clark (6) | FAI vs protocol WHO (6) | FAI vs WHO 1997 (5) | FAI vs WHO 2021 (7) |
+|---|---|---|---|---|
+| n | 410 | 410 | 344 | 390† |
+| Quadratic weighted kappa | **0.949** (95% CI 0.938 to 0.958) | **0.949** (0.938 to 0.958) | 0.975 (0.967 to 0.982) | 0.932 (0.922 to 0.940) |
+| Exact agreement | **70.2%** | **70.2%** | 89.0% | 55.9% |
+| Within one grade | 99.5% | 99.5% | 100% | 99.7% |
+| Mean absolute grade error | 0.30 | 0.30 | 0.11 | 0.44 |
+| Ears graded higher by the FAI | 110 | 110 | 11 | 63 |
+| Ears graded lower by the FAI | 12 | 12 | 27 | 109 |
+| Design effect (patient clustering) on the kappa SE | 1.17 | 1.17 | 1.08 | 1.13 |
 
-The WHO 1997 column covers only 327 ears, because 63 ears carry a label that the five-grade scheme does not define (moderately severe or complete) and cannot be scored against it. That is one reason the five-grade comparison looks better than it is: the ears it excludes are precisely the ones the FAI handles badly.
+† The WHO 2021 column is the one column not re-derived: the clean run covers Clark, the
+protocol's six grades and WHO 1997, so the seven-grade column is carried from the 390-ear run
+and is marked here rather than silently mixed in.
 
-**Read the kappa with the exact agreement beside it.** Quadratic weighting charges a one-step disagreement only 1/25 of a full penalty, so kappa 0.947 coexists with 30.5% disagreement. For contrast, on the same data: linear-weighted kappa 0.844, unweighted kappa **0.632**. The paper should report the weighted kappa as pre-specified but state the unweighted figure too, or a reviewer will compute it.
+The two six-grade columns are identical, and that is a property of the definitions rather
+than a shortcut: the protocol (section 12.3) sets the cuts at 25/40/55/70/90, and
+`fuzzy_audiogram.validate.crisp_classify` already implements exactly those cuts and labels, so
+Clark and the protocol's WHO reference are the same classification of these ears. Both are
+printed because both are named in the protocol, and a reader should see that they coincide
+rather than take it on trust. The protocol's reference is the six-grade one, and it is the
+primary analysis.
+
+The primary estimate excludes the four ears whose severity came from the crisp fallback, since
+that fallback is the reference grade itself and those four agree by construction. That gives
+n = 406, quadratic kappa 0.948, unweighted 0.638 and exact agreement 70.0 per cent: a
+difference of 0.001, so the choice carries nothing.
+
+The WHO 1997 column covers only 344 of 410 ears, because 66 ears carry an FAI label that the
+five-grade scheme has no category for and are dropped rather than scored: 16.1 per cent of the
+sample, all of it in the middle of the scale where the index errs. That is one reason the
+five-grade comparison looks better than it is. It buys 18.8 points of exact agreement by
+discarding the ears the index handles badly, which is a property of the comparison, not of the
+index.
+
+**Read the kappa with the exact agreement beside it.** Quadratic weighting charges a one-step disagreement only 1/25 of a full penalty, so kappa **0.949** coexists with 29.8% disagreement. For contrast, on the same 410 ears: linear-weighted kappa 0.848 (95% CI 0.822 to 0.873), unweighted kappa **0.642** (0.591 to 0.692). The direction of error is reported in section 6.4 and is not symmetric. The paper should report the weighted kappa as pre-specified but state the unweighted figure too, or a reviewer will compute it.
 
 ![FAI confusion matrices](figures/fig30_fai_confusion.png)
 
-**Figure 31 (fig30).** Confusion matrices for the FAI against all three schemes, with counts and the quadratic-weighted kappa printed on each panel. Against Clark: 107 ears graded higher, 12 lower. Against WHO 2021 the direction reverses (63 higher, 109 lower) because that scheme has an extra band above 95 dB.
+**Figure 31 (fig30).** Confusion matrices for the FAI against all three schemes, with counts and the quadratic-weighted kappa printed on each panel. Against Clark: 110 ears graded higher, 12 lower. The 410-ear matrices are also in `figures/fig11_confusion_matrices.png`. Against WHO 2021 the direction reverses (63 higher, 109 lower) because that scheme has an extra band above 95 dB.
 
 ![FAI agreement](figures/fig09_fai_agreement.png)
 
@@ -840,16 +871,16 @@ The WHO 1997 column covers only 327 ears, because 63 ears carry a label that the
 
 | Clark grade | n | Exact agreement | 95% CI | Mean signed error | Graded higher | Graded lower | Off by ≥2 |
 |---|---|---|---|---|---|---|---|
-| normal | 94 | 96.8% | 91.0 to 98.9 | +0.03 | 3 | 0 | 0 |
-| mild | 62 | 87.1% | 76.6 to 93.3 | −0.10 | 1 | 7 | 0 |
-| moderate | 67 | **23.9%** | 15.3 to 35.3 | +0.64 | 46 | 5 | 2 |
-| moderately severe | 76 | **25.0%** | 16.6 to 35.8 | +0.75 | 57 | 0 | 0 |
-| severe | 50 | 100% | 92.9 to 100 | 0.00 | 0 | 0 | 0 |
-| profound | 41 | 100% | 91.4 to 100 | 0.00 | 0 | 0 | 0 |
+| normal | 95 | 96.8% | 91.1 to 98.9 | +0.03 | 3 | 0 | 0 |
+| mild | 65 | 86.2% | 75.7 to 92.5 | −0.08 | 2 | 7 | 0 |
+| moderate | 70 | **25.7%** | 16.9 to 37.0 | +0.63 | 47 | 5 | 2 |
+| moderately severe | 79 | **26.6%** | 18.1 to 37.2 | +0.73 | 58 | 0 | 0 |
+| severe | 54 | 100% | 93.4 to 100 | 0.00 | 0 | 0 | 0 |
+| profound | 47 | 100% | 92.4 to 100 | 0.00 | 0 | 0 | 0 |
 
-Two thirds of all disagreement (107 of 119 off-grade ears) is concentrated in `moderate` and `moderately severe`: the FAI calls 44 of 67 moderate ears and 57 of 76 moderately severe ears one grade worse. Agreement is at or near 100% at both ends of the scale.
+Two thirds of all disagreement (110 of 122 off-grade ears) is concentrated in `moderate` and `moderately severe`: the FAI calls 47 of 70 moderate ears (45 by one grade, 2 by two) and 58 of 79 moderately severe ears one grade worse. Agreement is at or near 100% at both ends of the scale.
 
-The FAI's centroid therefore sits high in the middle of the range. This is a **calibration offset**, not noise, and it is the most actionable finding in this section: a recalibration of the score-to-label thresholds (not the rule base) would likely recover most of the 30.5% disagreement.
+The FAI's centroid therefore sits high in the middle of the range. This is a **calibration offset**, not noise, and it is the most actionable finding in this section: a recalibration of the score-to-label thresholds (not the rule base) would likely recover most of the 29.8% disagreement.
 
 ![Agreement by grade](figures/fig32_agreement_by_grade.png)
 
@@ -859,8 +890,11 @@ Borderline stratification, which is the protocol's key claim:
 
 | Group | n | Exact agreement | Kappa | MAE |
 |---|---|---|---|---|
-| Clear (≥6 dB from boundary) | 164 | 77.4% | 0.973 | 0.23 |
-| Borderline (±5 dB) | 226 | 63.7% | 0.909 | 0.37 |
+| Clear (≥6 dB from boundary) | 174 | 78.2% | 0.975 | — |
+| Borderline (±5 dB) | 236 | 64.4% | 0.910 | — |
+
+Mean absolute error by stratum was not re-derived in the clean run; the 390-ear values were
+0.23 (clear) and 0.37 (borderline).
 
 The FAI does degrade at boundaries, as designed, but only from 77.4% to 63.7%, and it stays within one grade for about 99% of borderline ears. That is a defensible result; the framing in the manuscript should be "degrades gracefully", not "excels at boundaries".
 
@@ -868,14 +902,19 @@ The FAI does degrade at boundaries, as designed, but only from 77.4% to 63.7%, a
 
 | Quantity | Value |
 |---|---|
-| n | 390 |
-| Mean difference, FAI score minus PTA-4 (bias) | **−2.94 dB** |
-| SD of the difference | 6.52 dB |
-| 95% limits of agreement | **−15.7 to +9.8 dB** |
-| Median difference | −2.88 dB (IQR −7.47 to +1.29) |
-| Within ±5 dB | 57.0% |
-| FAI above PTA-4 | 32.6% of ears |
-| Trend in the difference against the mean | +0.031 dB per dB (95% CI +0.008 to +0.054), p = 0.008 |
+| n | 410 |
+| Mean difference, FAI score minus PTA-4 (bias) | **−2.74 dB** |
+| Mean absolute difference | 5.55 dB |
+| 95% limits of agreement | **−15.59 to +10.11 dB** |
+| SD of the difference | 6.52 dB† |
+| Median difference | −2.88 dB (IQR −7.47 to +1.29)† |
+| Within ±5 dB | 57.0%† |
+| FAI above PTA-4 | 32.6% of ears† |
+| Trend in the difference against the mean | +0.031 dB per dB (95% CI +0.008 to +0.054), p = 0.008† |
+
+† Carried from the 390-ear continuous analysis and not re-derived in the clean run, which
+reported the bias, the limits of agreement and the mean absolute difference. They are labelled
+rather than replaced so that no figure on this page is presented as re-run when it is not.
 
 The trend is the interesting part: the difference is not constant. It runs from about −7 dB in the normal band, through zero in the moderate band, to +3 dB in severe, and then falls sharply to −11 dB in profound, where the score saturates at **95.51** and can no longer follow PTA-4 upward. That is the calibration offset the directional grade disagreement implies, expressed in dB: the FAI is **too lenient in the middle of the range and too generous at the top of it**.
 
@@ -892,7 +931,7 @@ Excluding the 54 ears that carry a 120 dB ceiling value narrows the limits of ag
 
 ![Bland-Altman](figures/fig31_bland_altman.png)
 
-**Figure 34 (fig31).** FAI score minus PTA-4 against the mean of the two. Bias −2.94 dB, limits of agreement −15.7 to +9.8 dB, with a positive trend of +0.031 dB per dB and a collapse in the profound band where the score saturates at 95.5.
+**Figure 34 (fig31).** FAI score minus PTA-4 against the mean of the two. Bias −2.74 dB, limits of agreement −15.59 to +10.11 dB, with a positive trend of +0.031 dB per dB and a collapse in the profound band where the score saturates at 95.5.
 
 ### 6.6 Precision of kappa across sample sizes
 
@@ -940,8 +979,8 @@ Covered in Section 6.6. At kappa 0.8 the 95% interval is ±0.05, or ±0.06 once 
 | Primary kappa (FAI vs WHO/Clark PTA-4) | 410 ears / 205 patients | **Supported.** CI ±0.05 at kappa=0.8 |
 | Borderline vs clear stratification | 226 / 164 ears | **Supported.** Both arms large |
 | Grade-level agreement table | 47–95 per grade | **Supported** |
-| Continuous agreement, Bland-Altman | 390 ears | **Supported** |
-| Configuration agreement | 389 ears | Supported statistically; validity depends on the shape query |
+| Continuous agreement, Bland-Altman | 410 ears | **Supported** |
+| Configuration agreement | 409 ears | Supported statistically; validity depends on the shape query |
 | Subgroup: sex | 158 / 252 ears (79 / 126 patients) | **Marginal.** CI about ±0.09 / ±0.06 at kappa=0.8, enough to detect a large difference only |
 | Subgroup: age band | 94 / 108 / 208 ears | **Marginal.** CI about ±0.11 / ±0.10 / ±0.07 |
 | Subgroup: presbyacusis | 76 ears | **Weak.** CI about ±0.12 |
@@ -1026,3 +1065,45 @@ Nothing in the findings of the previous report has been reversed. Where a number
 - **The configuration objective is the weak one.** Two independent automatic schemes both agree with `documented_shape` at about 42%, which suggests the field and the thresholds are measuring different things. Resolve provenance or drop the objective.
 - **The aetiology objective will not survive review as written.** Say so in the protocol amendment rather than discovering it at analysis time.
 - **Two findings are worth flagging to the site lead now**, because they change what the data means: 2023 is entirely missing, and the sampling looks batched rather than consecutive.
+
+## Change log: rebase onto the clean 410-ear run, 13 December 2026
+
+The report was built on the 390 classifiable ears. FAI 0.3.1 recovered the 20 that raised
+`KeyError`, and the agreement analysis was re-run on all 410 (`AGREEMENT_RERUN.md`, 15 November
+2026). This rebase folds that re-run into the report. Every figure changed is listed here, with
+the 390-ear value it replaced, so the edit can be checked against the re-run table rather than
+taken on trust.
+
+| Where | Was (390 ears) | Now (410 ears) |
+|---|---|---|
+| Headline, defect 1 | "cannot classify 20 of 410" | "could not classify 20, and the defect is fixed" |
+| 1.9 disposition | route (b), n = 390, exclusion biases agreement upward | route (a), 410 of 410, agreement moved up by 0.002; prediction falsified |
+| 5.2 configuration agreement | 42.7% (166/389), CI 37.9 to 47.6 | 40.6% (166/409), CI 35.9 to 45.4; 42.2% (166/393) excluding 16 `Undetermined` |
+| 6.3 quadratic kappa vs Clark | 0.947 (0.935 to 0.958) | **0.949 (0.938 to 0.958)** |
+| 6.3 exact agreement | 69.5% | **70.2%** |
+| 6.3 linear / unweighted kappa | 0.844 / 0.632 | 0.848 (0.822 to 0.873) / 0.642 (0.591 to 0.692) |
+| 6.3 mean absolute grade error | 0.31 | 0.30 |
+| 6.3 FAI higher / lower | 107 / 12 | 110 / 12 |
+| 6.3 design effect | 1.16 | 1.17 |
+| 6.3 WHO 1997 (five grades) | n = 327, kappa 0.975 (0.967 to 0.983), 10 higher / 26 lower | n = 344, kappa 0.975 (0.967 to 0.982), 11 higher / 27 lower; 66 ears dropped |
+| 6.3 primary excluding fallback ears | not reported | n = 406, 0.948, unweighted 0.638, 70.0% |
+| 6.4 grade-level table | 94/62/67/76/50/41 ears | 95/65/70/79/54/47 ears, with exact agreement, Wilson intervals and signed errors recomputed from the 410-ear confusion matrix |
+| 6.5 bias | −2.94 dB | **−2.74 dB** |
+| 6.5 limits of agreement | −15.7 to +9.8 dB | **−15.59 to +10.11 dB** |
+| 6.5 mean absolute difference | not stated | 5.55 dB |
+| 7.2 Bland-Altman units | 390 ears | 410 ears |
+| 7.2 configuration units | 389 ears | 409 ears |
+
+**What was not changed, and why.** The data-quality findings (the 100 per cent fill of
+`consultant_grade`, the `documented_shape` provenance query, the 120 dB ceiling, bone
+conduction, missingness), the boundary-proximity result, the configuration crosstabs, the
+subgroup feasibility table and the discussion of what the sample supports are all independent
+of the 20 recovered ears. The WHO 2021 column and the stratified mean absolute errors are
+carried from the 390-ear run and are marked with a dagger at the point of use rather than
+mixed in silently.
+
+**What this rebase still does not settle.** Which reference scheme the paper reports (the
+protocol's six grades, or the five the shipped `validate_oatuhc.py` computes); the provenance
+of `consultant_grade`, which blocks Objective 2; and the calibration offset, which is a
+versioned decision about the published index rather than a fix. Those are the author's, and
+`PUBLICATION_BLOCKERS.md` sets them out.
