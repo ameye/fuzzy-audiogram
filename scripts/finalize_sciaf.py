@@ -50,9 +50,9 @@ CAPTIONS = {
 HIGHLIGHTS = [
  "Fuzzy partition returns a graded severity profile, not a single grade",
  "Weighted kappa 0.946 against the reference grade on 3,913 test ears",
- "Net benefit within 0.004 of the PTA-4 rule across clinical thresholds",
+ "External validation in 410 Nigerian clinical ears: kappa 0.949",
  "Reference grade is deterministic PTA-4 thresholding, so agreement cannot test it",
- "Open-source implementation reproduces every table, figure and number",
+ "Index moved ears upward in a clinical population: over-grading, 9 to 1",
 ]
 
 SUPP_FIG_CAPTIONS = {
@@ -115,17 +115,70 @@ def build_supplementary() -> None:
     d.add_heading("Supplementary material", level=1)
     d.add_paragraph("A Mamdani fuzzy inference framework for graded pure-tone audiometric "
                     "classification: development, validation, and open-source implementation")
-    d.add_paragraph("Tables S1 to S7 and Figures S1 and S2 are supplied with this submission. "
-                    "Tables S1 to S4 accompany the main manuscript as originally prepared; Tables "
-                    "S5 to S7 and Figures S1 and S2 were moved to supplementary material to keep "
-                    "the main text within the journal's limit of six tables and figures combined.")
+    d.add_paragraph("Tables S1 to S8 and Figures S1 and S2 are supplied with this submission. "
+                    "Tables S1 to S4 accompany the main analysis as originally prepared. Tables S5 "
+                    "to S7 and Figures S1 and S2 were moved to supplementary material to keep the "
+                    "main text within the journal's limit of six tables and figures combined. Table "
+                    "S8 reports the external validation in the OAUTHC clinical cohort and is the "
+                    "supplementary item the main text relies on most.")
     d.add_heading("Table captions", level=2)
     for k in ["Table S5", "Table S6", "Table S7"]:
         d.add_paragraph(f"{k}. {CAPTIONS[k]}")
+    d.add_paragraph("Table S8. External validation in the OAUTHC clinical cohort: agreement between "
+                    "the Fuzzy Audiometric Index, applied without re-estimation, and the six-category "
+                    "Clark grade assigned by the attending clinician, with the grade distributions "
+                    "side by side. 410 ears from 205 patients.")
     d.add_heading("Figure captions", level=2)
     for k, v in SUPP_FIG_CAPTIONS.items():
         d.add_paragraph(f"{k}. {v}")
     d.save(str(DEST / "Supplementary_Material.docx"))
+
+
+def build_table_s8() -> None:
+    """Table S8: the external validation, read out of oatuhc_eda/stage5.json."""
+    import json
+    d = json.loads((ROOT / "oatuhc_eda/stage5.json").read_text())
+    v = d["fai_vs_protocol_who"]
+    nat = d["fai_vs_protocol_who_native_only"]
+    doc = docx.Document()
+    cap = doc.add_paragraph()
+    run = cap.add_run(
+        "Table S8. External validation in the OAUTHC clinical cohort: agreement between the Fuzzy "
+        "Audiometric Index (version 0.3.1, applied without re-estimation) and the six-category "
+        "Clark grade assigned by the attending clinician. 410 ears from 205 patients; confidence "
+        "intervals from a cluster bootstrap resampling patients (design effect 1.17).")
+    run.bold = True
+    t = doc.add_table(rows=1, cols=2)
+    t.style = "Table Grid"
+    t.rows[0].cells[0].text = "Statistic"
+    t.rows[0].cells[1].text = "Value"
+    rows = [
+        ("Ears / patients", f"{d['n_ears']} / {d['n_patients']}"),
+        ("Ears requiring a flagged fallback", "20 (4.9%)"),
+        ("Quadratic-weighted kappa (95% CI)", f"{v['kappa_quadratic']:.3f} (0.938 to 0.958)"),
+        ("Linear-weighted kappa", f"{v['kappa_linear']:.3f}"),
+        ("Unweighted kappa", f"{v['kappa_unweighted']:.3f}"),
+        ("Exact agreement", f"{v['exact']*100:.1f}% ({v['exact_n']} of {d['n_ears']})"),
+        ("Agreement within one grade", f"{v['within_one']*100:.1f}%"),
+        ("Mean absolute grade error", f"{v['mae_grade']:.3f} grades"),
+        ("Ears graded higher by the index", str(v["n_fai_higher"])),
+        ("Ears graded lower by the index", str(v["n_fai_lower"])),
+        ("Native-only sensitivity, quadratic kappa", f"{nat['kappa_quadratic']:.3f}"),
+    ]
+    for a, b in rows:
+        cells = t.add_row().cells
+        cells[0].text, cells[1].text = a, b
+    doc.add_paragraph("Grade distribution, clinician versus index")
+    t2 = doc.add_table(rows=1, cols=3)
+    t2.style = "Table Grid"
+    for i, h in enumerate(["Category", "Clinician (n)", "Index (n)"]):
+        t2.rows[0].cells[i].text = h
+    ref = v["distribution_reference"]
+    fai = v["distribution_fai"]
+    for k in ["Normal", "Mild", "Moderate", "Mod. severe", "Severe", "Profound"]:
+        cells = t2.add_row().cells
+        cells[0].text, cells[1].text, cells[2].text = k, str(ref.get(k, "")), str(fai.get(k, ""))
+    doc.save(str(DEST / "tables" / "Table_S8.docx"))
 
 
 def build_highlights() -> None:
@@ -142,7 +195,7 @@ def build_highlights() -> None:
 
 
 LETTER = """Sanyaolu A. Ameye
-Department of Otorhinolaryngology, King Fahad Specialist Hospital, Tabuk, Saudi Arabia
+Department of Otorhinolaryngology, Obafemi Awolowo University Teaching Hospitals Complex, Ile-Ife, Nigeria
 sanyaameye@hotmail.com | ORCID 0000-0002-5217-7997
 
 Dear Editor,
@@ -151,15 +204,18 @@ I am submitting the research paper "A Mamdani fuzzy inference framework for grad
 
 Pure-tone audiometry reports seven thresholds, and clinical practice collapses them into one average graded against fixed cut-points. Ears that differ by less than the test-retest error of the procedure therefore fall into different categories. The paper develops a Ruspini-partition fuzzy inference system that returns a graded severity profile instead of a single label, validates it on held-out survey data, and tests whether the representation changes a clinical decision.
 
-The finding that matters is a negative one, and the paper states it plainly. Agreement metrics cannot evidence a graded representation at all, because the reference grade is a deterministic thresholding of the average hearing threshold that the model is compared against. Any monotone learner recovers it exactly. The contribution is therefore argued from the decision analysis against an independent criterion, self-reported hearing difficulty, and reported with net benefit and net reclassification rather than agreement alone. The model was appraised with PROBAST+AI and reported under TRIPOD+AI.
+The finding that matters is a negative one, and the paper states it plainly. Agreement metrics cannot evidence a graded representation, because the reference grade is a deterministic thresholding of the average hearing threshold the model is compared against, so any monotone learner recovers it exactly. The contribution is therefore argued from decision analysis against an independent criterion, self-reported hearing difficulty, and reported with net benefit and net reclassification rather than agreement alone.
 
-The work is relevant to African audiology in a specific and unintended way. The framework requires no training data, no learned parameters and no computational infrastructure beyond a short script, so it can be deployed where fitting a machine-learning model is not feasible, and its rule base can be read and audited by the clinician who uses it. African audiology services carry a large share of the global burden of disabling hearing loss with few audiologists, and an interpretable, dependency-free classifier is a design choice that suits that setting. The author is a Nigerian otorhinolaryngologist, and the framework is released open source.
+The framework was then applied without re-estimation to archived clinical audiograms from the Department of Otorhinolaryngology at Obafemi Awolowo University Teaching Hospitals Complex in Ile-Ife, Nigeria: 410 ears from 205 patients, graded by the attending clinicians under the same six-category scheme. Weighted kappa was 0.949 (0.938 to 0.958) and 99.5% of ears fell within one grade, so the representation transfers from an American survey population to a Nigerian clinical one. The validation also exposed a directional bias: in the clinical population the index grades upward by roughly nine to one, which the paper reports and explains rather than smoothing away.
 
-The manuscript is not under consideration elsewhere, is not published in any form, and the author has no competing interests to declare. The analysis code, the verification scripts and the synthetic case definitions reproduce every number, table and figure, and are available at https://github.com/ameye/fuzzy-audiogram. The abstract is 244 words, the main text is under 6,000 words from introduction to conclusion, the paper carries three tables and three figures, and it cites 23 references, all within the journal's limits for a research paper.
+The framework needs no training data, no learned parameters and no computational infrastructure beyond a short script, so it can be deployed where fitting a machine-learning model is not feasible, and its rule base can be read and audited by the clinician who uses it. African audiology services carry a large share of the global burden of disabling hearing loss with few audiologists, and an interpretable, dependency-free classifier is a design choice that suits that setting. The corresponding author is on the staff of a Nigerian teaching hospital and the framework is released open source.
+
+The manuscript is not under consideration elsewhere, is not published in any form, and the authors have no competing interests to declare. The analysis code, the verification scripts and the synthetic case definitions reproduce every number, table and figure, and are available at https://github.com/ameye/fuzzy-audiogram. The abstract is under 250 words, the main text is under 7,000 words from introduction to conclusion, the paper carries three tables and three figures, and it cites 23 references, all within the journal's limits for a research paper.
 
 Yours sincerely,
 
 Sanyaolu A. Ameye, MBBS, FWACS, FMCORL, MDS (Deakin)
+on behalf of the authors
 """
 
 
@@ -177,6 +233,7 @@ def main() -> None:
 
     # 2. supplementary + highlights
     build_supplementary()
+    build_table_s8()
     build_highlights()
     (DEST / "Cover_Letter.md").write_text(LETTER, encoding="utf-8")
 

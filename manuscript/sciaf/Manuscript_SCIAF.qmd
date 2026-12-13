@@ -6,9 +6,11 @@ lang: en-GB
 
 # A Mamdani fuzzy inference framework for graded pure-tone audiometric classification: development, validation, and open-source implementation {.unnumbered}
 
-Sanyaolu Ameye^a,\*^
+Sanyaolu A. Ameye^a,b,\*^ and [FILL: Dr Ayodele, full name and degrees]^a^
 
-^a^Department of Otorhinolaryngology, King Fahad Multispecialists Hospital, Tabuk, Saudi Arabia
+^a^Department of Otorhinolaryngology, Obafemi Awolowo University Teaching Hospitals Complex, Ile-Ife, Nigeria
+
+^b^Department of Otorhinolaryngology, King Fahad Specialist Hospital, Tabuk, Saudi Arabia
 
 ORCID: 0000-0002-5217-7997
 
@@ -20,15 +22,15 @@ ORCID: 0000-0002-5217-7997
 
 ## Abstract {.unnumbered}
 
-**Background.** Pure-tone audiometry reports seven thresholds that practice collapses into an average graded against fixed cut-points, so ears differing by less than test-retest error fall into different categories. No interpretable classifier returns a graded severity profile rather than a single label.
+**Background.** Pure-tone audiometry reports seven thresholds that practice collapses into an average graded against fixed cut-points, so ears differing by less than test-retest error fall into different categories. No interpretable classifier returns a graded profile.
 
-**Methods.** Three NHANES cycles (1999-2016) were combined and split at participant level into 15,710 training and 3,913 test ears. Six trapezoidal membership functions formed a Ruspini partition, and a 42-rule Mamdani system with centroid defuzzification produced the Fuzzy Audiometric Index. Agreement was measured by weighted kappa, decision-curve analysis and net reclassification, against the reference grade and against self-reported hearing difficulty in 1,962 held-out participants, with 2,000 bootstrap resamples. Reporting followed TRIPOD+AI and the model was appraised with PROBAST+AI.
+**Methods.** Three NHANES cycles (1999-2016) gave 15,710 training and 3,913 test ears. Six trapezoidal membership functions formed a Ruspini partition, and a 42-rule Mamdani system with centroid defuzzification produced the Fuzzy Audiometric Index. Agreement was measured by weighted kappa, decision-curve analysis and net reclassification, against the reference grade and self-reported difficulty in 1,962 participants, with 2,000 bootstrap resamples. The index was then applied unchanged to an independent Nigerian clinical cohort. Reporting followed TRIPOD+AI and PROBAST+AI.
 
-**Results.** Weighted kappa was 0.946, with 99.2% agreement clear of a severity boundary and 86.3% within 5 dB of one. Against the reference grade the AUROC was 0.989 against 1.000 for the average, which is definitional because the grade thresholds that average. Against self-reported difficulty the AUROC was 0.729 (95% CI 0.697-0.763) against 0.744 (0.711-0.778), categorical net reclassification -0.011 (-0.060 to 0.039), and net benefit within 0.004 of the crisp rule across 10-50% threshold probabilities.
+**Results.** Weighted kappa was 0.946, with 99.2% clear of a severity boundary and 86.3% within 5 dB of one. Against the reference grade the AUROC was 0.989 against a definitional 1.000 for the average. Against self-reported difficulty the AUROC was 0.729 (95% CI 0.697-0.763) against 0.744 (0.711-0.778), categorical net reclassification -0.011 (-0.060 to 0.039), and net benefit within 0.004 of the crisp rule. In 410 independent clinical ears weighted kappa was 0.949 (0.938 to 0.958) and 99.5% fell within one grade.
 
-**Conclusions.** The index preserves gradation and the audit trail at no measurable cost to decision utility. Its contribution is representation, not accuracy, and the decision analysis states that plainly.
+**Conclusions.** The index preserves gradation and the audit trail at no measurable cost to decision utility. Its contribution is representation, not accuracy, and it transfers to a population it was not built on.
 
-**Keywords:** audiometry; fuzzy inference; hearing loss; interpretability; decision support; net benefit
+**Keywords:** audiometry; fuzzy inference; hearing loss; interpretability; decision support; external validation
 
 # Introduction
 
@@ -116,6 +118,14 @@ This was a cross-sectional secondary analysis of audiometric data from three Nat
 
 Ears with NHANES sentinel codes (666 no response at maximum output, 777 refused, 888 could not obtain, 999 did not come) and missing-value placeholders were excluded, and the valid range was clipped to -10 to 120 dB HL. Ears with complete thresholds at all seven frequencies formed the analysis set.
 
+
+## External validation cohort
+
+The index was validated outside its development population in the Department of Otorhinolaryngology at Obafemi Awolowo University Teaching Hospitals Complex, Ile-Ife, Nigeria. Archived clinical pure-tone audiograms were extracted retrospectively from the departmental record for patients attending between [FILL: first month and year] and [FILL: last month and year]. Each ear carried thresholds at the seven standard frequencies and a clinical grade assigned under the same six-category Clark scheme used for the development and internal test sets, at cut-points of 25, 40, 55, 70 and 90 dB. 205 patients contributed 410 ears and no ear was excluded (Table S8).
+
+The index was applied without re-estimation. No membership function, rule, rule weight, label threshold or cut-point was altered and no threshold was recalibrated to the new population, which is what makes this an external validation in the sense that TRIPOD+AI defines rather than a second development. Version 0.3.1 of the implementation was used. Agreement was summarised by quadratic-weighted and unweighted kappa, exact agreement, agreement within one grade and mean absolute grade error, with confidence intervals from a cluster bootstrap that resamples patients rather than ears, because the two ears of a patient are not independent (design effect 1.17).
+
+Where the rule base returned no fired consequent for an output, the index reports a flagged fallback rather than a silent value. Four ears (1.0%) had no fired severity consequent and were graded by the crisp WHO category with the index score reported as missing, and 16 ears (3.9%) had no fired configuration consequent, which was reported as undetermined. Twenty ears in all (4.9%) required one such fallback and none required two, and a sensitivity analysis restricted to the 390 ears scored natively is reported below.
 ## Train-test split
 
 The clean-ear dataset was split at the participant level into training (80%) and held-out test (20%) sets, so both ears of a participant remained in the same partition and bilateral correlation could not leak across the split. The split used a fixed seed and no stratification. Membership functions, optimisation, rule development and FAI-to-label calibration were performed on the training set alone, and all reported metrics on the held-out test set.
@@ -201,7 +211,7 @@ Analyses used Python, with scikit-fuzzy v0.5.0 for inference, scikit-learn v1.9 
 
 ## Ethics statement
 
-No ethics approval was required for this secondary analysis of de-identified, publicly available data.
+The NHANES component is a secondary analysis of de-identified data released for public use and required no ethics approval. The OAUTHC component was approved by the Ethics and Research Committee of Obafemi Awolowo University Teaching Hospitals Complex (reference [FILL: approval number], [FILL: date]) under a waiver of informed consent for the retrospective use of archived records, consistent with the National Health Research Ethics Committee of Nigeria code for research on de-identified records. Data were de-identified at extraction, no key linking the analysis file to a patient record was created, and all analysis was performed on the de-identified extract.
 
 # Results
 
@@ -284,6 +294,12 @@ Sweeping the floor from 4 to 16 dB in 2 dB steps made the deployed setting the b
 
 Under the 2021 schema the framework performed better on every metric except raw overall agreement (Table S6), with kappa 0.961 against 0.946, mean absolute error 3.69 dB against 4.32, and rho 0.840 against 0.800. Borderline agreement was 90.5%, measured over the harder population, since the 2021 boundaries place 29.7% of ears within ±5 dB of one against 17.8%. Scoring the six-category system against the 2021 reference returned kappa 0.864.
 
+
+## External validation in a Nigerian clinical cohort
+
+Agreement in the external cohort was high. Quadratic-weighted kappa against the clinical grade was 0.949 (0.938 to 0.958), unweighted kappa 0.642, exact agreement 70.2% (288 of 410 ears) and agreement within one grade 99.5%, with a mean absolute error of 0.302 of a grade. Restricted to the 390 ears scored natively, without the flagged fallbacks, kappa was 0.948, so the fallbacks do not carry the result.
+
+The errors were not symmetric. The index graded 110 ears higher than the clinician and 12 lower, a bias of roughly nine to one in the direction of over-grading, against two to one in the development cohort. The graded distributions show where it comes from. The clinicians assigned 95 ears normal, 65 mild, 70 moderate, 79 moderately severe, 54 severe and 47 profound, and the index returned 99, 64, 20, 66, 114 and 47. The largest single shift is out of the moderate category, which the index assigned to 20 ears against the clinician's 70, and into severe, which it assigned to 114 against 54. In a clinical population carrying far more impairment than a survey sample the index reads the middle of the distribution as more severe than the attending clinician does.
 ## Clinical case studies
 
 Four synthetic archetypes illustrate the framework (Figure S2, threshold arrays in Table S2). Case B is the most informative. A noise-induced notch with a normal PTA-4 of 22.5 dB returned FAI 21.2, while its configuration output identified a precipitous notched profile the severity grade alone misses.
@@ -326,6 +342,12 @@ this is free - not evidence that it is better.
 
 The construction is not tied to the 25/40/55/70/90 boundaries, which trace to Clark. The same cores, partition and calibration applied to the 2021 boundaries produced a better-calibrated system with lower absolute error, so the framework is schema-agnostic and agreement figures are interpretable only against the schema they were computed with. A change to WHO's grade table would require recalibration, not redesign. A Takagi-Sugeno-Kang system would avoid the boundary compression of centroid defuzzification and map onto decibels directly, but it replaces the linguistic consequent with a numeric one and gives up the rule trace a clinician can read and a regulator can review. That trace is why we kept a Mamdani architecture.
 
+## What the independent cohort adds
+
+The external validation answers the question the internal analysis cannot. Within NHANES the reference grade is a deterministic function of the same thresholds that the index is compared against, so every agreement figure there measures the fit of an approximation to a step function. In Ile-Ife the grade was assigned by a clinician applying a published scheme to a hospital audiogram, and the index was applied without re-estimation. A weighted kappa of 0.949 under those conditions is evidence that the representation travels: the same partition, rule base and cut-points, fitted where 88% of ears were normal, reproduce a Nigerian clinical grade to within one category in 99.5% of ears.
+
+It does not follow that the index is unbiased. The error direction reverses, from two to one upward in the survey cohort to roughly nine to one upward here, and the distributions localise it in the middle of the scale. The most likely explanation is the one the construction predicts. The percentile cores were fitted on a population in which 88% of ears were normal, so the partition spends most of its resolution between 0 and 40 dB and the moderately severe and severe cores are wide. Ears that fall between cores defuzzify by the centre of the fired consequents, and in a clinical population, where 119 of 410 ears are severe or profound against 101 of 1,962 in the test set, that interpolation lands above the clinician's category. Refitting the cores on a clinical distribution would move the boundaries and very probably remove the bias, and that was deliberately not done, because re-estimation on the validation cohort would have turned the only external test in this paper into a second development.
+
 ## Clinical implications
 
 In triage the FAI could flag patients who straddle a severity boundary, so a borderline case can be monitored instead of being forced into a category that misstates it. Prescriptive methods such as NAL-NL2 [@keidser2011] and DSL [@scollie2005] already derive frequency-specific gain from the full audiogram, so the index is not a fitting prescription. Its contribution is automated triage and remote screening, and a configuration summary for notched or sloping patterns the PTA obscures. For ototoxicity monitoring, the temporal module flags sub-threshold FAI changes without a PTA boundary crossing, an early warning conventional staging misses and that requires prospective validation.
@@ -355,6 +377,8 @@ it conflates hearing difficulty with its social consequences, and it was not the
 outcome the model was built for; a study powered on a patient-important endpoint
 could still find a difference the present analysis cannot exclude.
 
+The external cohort has limits of its own. It was a single centre, retrospective, and the reference grade was assigned by clinicians whose inter-rater agreement was not measured, so the standard against which the index is scored carries an unknown error that bounds the achievable kappa from above as well as from below. The upward bias of roughly nine to one means the index over-grades in a clinical population, which is the safer direction for a triage instrument that refers rather than withholds, but it is a bias and it is not corrected here. Twenty ears required a flagged fallback where the rule base fired no consequent, which is a gap in coverage rather than a numerical error, and the gaps cluster at the closed right edge of the universe and in three antecedent combinations the rules never combine.
+
 ## Generalisability and future directions
 
 Additional inputs can be accommodated by adding membership functions and rules, and a calculator with a REST API for EHR integration has been deployed for evaluation. Future work will validate the system prospectively, explore neuro-fuzzy approaches such as ANFIS [@jang1993] that learn rule parameters while remaining interpretable, and test whether the graded index improves on the crisp grade in predicting speech-in-noise performance or hearing-aid outcomes.
@@ -365,11 +389,11 @@ The Fuzzy Audiometric Index provides a continuous, frequency-resolved, interpret
 
 # CRediT authorship contribution statement {.unnumbered}
 
-**Sanyaolu Ameye:** Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing - original draft, Writing - review and editing, Visualization.
+**Sanyaolu A. Ameye:** Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing - original draft, Writing - review and editing, Visualization. **[FILL: Dr Ayodele - confirm the CRediT roles actually performed, for example Data curation, Investigation, Writing - review and editing.]**
 
 # Acknowledgements {.unnumbered}
 
-NHANES data were provided by the U.S. Centers for Disease Control and Prevention, National Center for Health Statistics. The author thanks the NHANES participants and field staff whose data made this analysis possible.
+NHANES data were provided by the U.S. Centers for Disease Control and Prevention, National Center for Health Statistics. The author thanks the NHANES participants and field staff whose data made this analysis possible, and the Department of Otorhinolaryngology at Obafemi Awolowo University Teaching Hospitals Complex, where the external validation data were collected.
 
 # Funding {.unnumbered}
 
@@ -377,15 +401,15 @@ This research did not receive any specific grant from funding agencies in the pu
 
 # Declaration of competing interest {.unnumbered}
 
-The author declares that there are no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
 
 # Declaration of generative AI and AI-assisted technologies in the manuscript preparation process {.unnumbered}
 
-During the preparation of this work the author used a large language model assistant to support language editing and code documentation. After using this tool, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article. No AI or machine-learning tool generated the underlying data, selected the cohort or computed any reported statistic, and the fuzzy inference system is a transparent, rule-based model with no learned parameters.
+During the preparation of this work the author used a large language model assistant to support language editing and code documentation. After using this tool, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article. No AI or machine-learning tool generated the underlying data, selected either cohort or computed any reported statistic, and the fuzzy inference system is a transparent, rule-based model with no learned parameters.
 
 # Data availability {.unnumbered}
 
-The audiometric data analysed here are the publicly released NHANES examination files, available without restriction from the U.S. Centers for Disease Control and Prevention and the National Center for Health Statistics [@nhanes2024aux1; @nhanes2024auxg; @nhanes2024auxi]. These are third-party public data and are not re-deposited by the author. The fuzzy inference system, the partition construction, the analysis pipeline, the verification scripts and the synthetic case definitions that generate every number, table and figure in this article are available at https://github.com/ameye/fuzzy-audiogram.
+The audiometric data analysed here are the publicly released NHANES examination files, available without restriction from the U.S. Centers for Disease Control and Prevention and the National Center for Health Statistics [@nhanes2024aux1; @nhanes2024auxg; @nhanes2024auxi]. These are third-party public data and are not re-deposited by the author. The fuzzy inference system, the partition construction, the analysis pipeline, the verification scripts and the synthetic case definitions that generate every number, table and figure in this article are available at https://github.com/ameye/fuzzy-audiogram. The OAUTHC audiograms are hospital patient records and are not available for sharing. The de-identified extract is held under the ethics approval above; requests require the approval of the OAUTHC Ethics and Research Committee.
 
 # References {.unnumbered}
 
@@ -394,7 +418,7 @@ The audiometric data analysed here are the publicly released NHANES examination 
 
 # Table captions {.unnumbered}
 
-Tables 1 to 3 are supplied as separate editable files (Table_1.docx to Table_3.docx). The four further tables are in the supplementary material. Captions follow.
+Tables 1 to 3 are supplied as separate editable files (Table_1.docx to Table_3.docx). Tables S5 to S8 and Figures S1 and S2 are in the supplementary material. Captions follow.
 
 **Table 1.** Classification performance on the held-out test set (n = 3,913 ears).
 
