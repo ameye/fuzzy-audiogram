@@ -1,0 +1,40 @@
+{
+  "generated": "2026-12-14T06:11:07.335841+00:00",
+  "reference": "consultant_grade, as recorded in the clinical file",
+  "n_total_ears": 410,
+  "n_scored": 410,
+  "n_unmapped_fai": 0,
+  "unmapped_ids": [],
+  "vs_consultant": {
+    "n": 410,
+    "kappa_quadratic": 0.911,
+    "kappa_linear": 0.763,
+    "kappa_unweighted": 0.48,
+    "exact": 0.563,
+    "exact_n": 231,
+    "within_one": 0.978,
+    "mae_grade": 0.461,
+    "n_fai_higher": 125,
+    "n_fai_lower": 54,
+    "distribution_reference": {
+      "Normal": 58,
+      "Mild": 111,
+      "Moderate": 59,
+      "Mod. severe": 94,
+      "Severe": 39,
+      "Profound": 49
+    },
+    "distribution_fai": {
+      "Normal": 99,
+      "Mild": 64,
+      "Moderate": 20,
+      "Mod. severe": 66,
+      "Severe": 114,
+      "Profound": 47
+    }
+  },
+  "kappa_quadratic_ci_cluster": [
+    0.8891,
+    0.9279
+  ]
+}

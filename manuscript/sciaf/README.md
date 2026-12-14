@@ -16,7 +16,45 @@ Rebuild: `python3 scripts/build_sciaf.py && PYTHONPATH= /opt/hermes-agent/.venv/
 | Tables and figures combined in the main text | 6 | **6** (3 tables, 3 figures) |
 | References | 40 | **23** |
 
-## The external validation
+## The external validation: two references, and why
+
+**Corrected 14 December 2026.** The first build of this package called the validation reference "the
+attending clinicians' own six-category grade". It was not. `stage5_rerun.py` computes the reference
+by thresholding PTA-4 at 25/40/55/70/90, so the first result was the index against a rule built from
+the same thresholds it consumes. That is a transfer test, not a clinical agreement test, and the
+wording was wrong.
+
+`oatuhc_eda/stage6_consultant.py` now scores the index against the grade **recorded in the clinical
+file** as well, and both are reported:
+
+| Reference | Quadratic kappa (95% CI) | Exact | Within one grade |
+|---|---|---|---|
+| Derived from PTA-4 at the protocol cut-points | 0.949 (0.938–0.958) | 70.2% | 99.5% |
+| Grade recorded by the clinician | **0.911 (0.889–0.928)** | 56.3% | **97.8%** |
+
+Only the second is a comparison with clinical judgement, and it holds. The first is the number the
+construction predicts, so it is evidence that the mapping transfers and nothing more, and the paper
+now says that in those words.
+
+One caveat travels with the second: `consultant_grade` is populated for all 410 ears, which the
+data dictionary says should not happen, and its even distribution suggests it may have been
+completed during data entry. Question 20 in `QUESTIONS_for_OAUTHC_manuscript.md` asks the department
+to settle it. If the answer is "assigned at entry", the manuscript's sentence about an independent
+judgement comes out and the derived-rule comparison carries the validation alone.
+
+## Sampling: the archive is not consecutive
+
+410 ears over a **2020–2026** window; **40 of 78 months** contain records; **2023 is entirely
+absent**; five months hold exactly 22 ears. The Methods now describes the cohort as the records
+available in the departmental file rather than a consecutive series, and the limitations state what
+that costs: if the ears that survived are not a random subset, the figures describe the archive, not
+the clinic, and the denominator cannot be recovered from the file.
+
+Note this contradicts the extraction window given orally on 14 December ("2026"), which would have
+covered eight ears from one year. The file says 2020–2026; the manuscript now says
+January 2020 to [FILL: last month] 2026.
+
+## The results behind it
 
 Source: `oatuhc_eda/stage5.json`, the clean re-run of 15 November 2026 over 410 ears from 205
 patients at the Department of Otorhinolaryngology, Obafemi Awolowo University Teaching Hospitals

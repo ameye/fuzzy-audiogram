@@ -148,3 +148,52 @@ a limitation the paper can state; an unknown guessed becomes a fact nobody can c
 Questions 1, 2, 5 and 7 change the manuscript text. Questions 3, 4, 13, 14 and 15 change the
 declarations. Question 9 could change the paper's argument, which is why it is worth asking even
 though nothing depends on it.
+
+---
+
+## E. The archive itself — added 14 December 2026
+
+The analysis exposed something that outranks every other question here: the 410 ears are not a
+consecutive series, and the paper currently describes them as an archive in consequence. These four
+questions decide whether that description is right.
+
+### 17. What the monthly pattern means
+The extract covers 2020 to 2026. Of the 78 months in that window, **40 contain any records**, and
+**2023 contains none at all**. Several months hold **exactly 22 ears** (2020-09, 2020-12, 2021-06,
+2021-12, 2022-09), with others at 24, 28 and 32. A clinic does not see exactly 22 patients in five
+different months by chance. Three possibilities, and they are not equivalent:
+
+- the records were **extracted in batches to a target**, in which case the sample is a convenience
+  sample and the paper has to say so;
+- the **archive is incomplete**, and what survives is a fraction of the clinic's work;
+- the **clinic genuinely tested intermittently**, which is implausible for a tertiary ENT department.
+
+Which is it? And who did the extraction — the department, or someone acting on the study's
+instructions?
+
+### 18. Where are the 2023 records
+Is 2023 genuinely absent from the hospital record, or does it sit somewhere the extract did not
+reach: paper cards in the records office, an older audiometer's internal memory, a migrated
+electronic system, a second audiology unit? A complete calendar-year hole is a filing event, not a
+clinical one.
+
+### 19. How were 410 ears chosen, and from how many
+What was the total number of eligible audiograms in the department over the window? If it was 410,
+say so and the sample is the population. If it was larger, how were the 410 selected — all that were
+retrievable, the first N per period, or a deliberate sample? What matters for the manuscript is
+whether selection could have correlated with severity: if the ears that survived into the file are
+preferentially the interesting ones, the index is being validated on a population weighted towards
+the impairment it grades, and agreement will look better than it is.
+
+### 20. The consultant grade column: 410 of 410 populated
+The data dictionary says the clinical grade is recorded "only where explicitly documented; blank
+otherwise". **Every one of the 410 ears has a grade**, and the distribution is unusually even
+(58 normal, 111 mild, 59 moderate, 94 moderately severe, 39 severe, 49 profound). For a retrospective
+chart review that is not what a clinician-documented column looks like. So: was each grade copied
+from a note written at the time of attendance, or was it completed during data entry from the
+audiogram in front of the person typing?
+
+This is the same question as Question 2, and it is now the most consequential one in the document.
+If the grade was assigned at entry from the thresholds, then agreement between the index and that
+grade measures the two rules against each other and not the index against a clinician, and the
+manuscript's sentence about an independent judgement has to come out.

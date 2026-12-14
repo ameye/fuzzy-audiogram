@@ -50,7 +50,7 @@ CAPTIONS = {
 HIGHLIGHTS = [
  "Fuzzy partition returns a graded severity profile, not a single grade",
  "Weighted kappa 0.946 against the reference grade on 3,913 test ears",
- "External validation in 410 Nigerian clinical ears: kappa 0.949",
+ "Against the clinician's recorded grade: kappa 0.911, 97.8% within one",
  "Reference grade is deterministic PTA-4 thresholding, so agreement cannot test it",
  "Index moved ears upward in a clinical population: over-grading, 9 to 1",
 ]
@@ -140,6 +140,9 @@ def build_table_s8() -> None:
     d = json.loads((ROOT / "oatuhc_eda/stage5.json").read_text())
     v = d["fai_vs_protocol_who"]
     nat = d["fai_vs_protocol_who_native_only"]
+    s6 = json.loads((ROOT / "oatuhc_eda/stage6.json").read_text())
+    c = s6["vs_consultant"]
+    cci = s6["kappa_quadratic_ci_cluster"]
     doc = docx.Document()
     cap = doc.add_paragraph()
     run = cap.add_run(
@@ -148,36 +151,43 @@ def build_table_s8() -> None:
         "Clark grade assigned by the attending clinician. 410 ears from 205 patients; confidence "
         "intervals from a cluster bootstrap resampling patients (design effect 1.17).")
     run.bold = True
-    t = doc.add_table(rows=1, cols=2)
+    t = doc.add_table(rows=1, cols=3)
     t.style = "Table Grid"
-    t.rows[0].cells[0].text = "Statistic"
-    t.rows[0].cells[1].text = "Value"
+    for i, h in enumerate(["Statistic",
+                           "vs grade derived from PTA-4 (protocol rule)",
+                           "vs grade recorded by the clinician"]):
+        t.rows[0].cells[i].text = h
     rows = [
-        ("Ears / patients", f"{d['n_ears']} / {d['n_patients']}"),
-        ("Ears requiring a flagged fallback", "20 (4.9%)"),
-        ("Quadratic-weighted kappa (95% CI)", f"{v['kappa_quadratic']:.3f} (0.938 to 0.958)"),
-        ("Linear-weighted kappa", f"{v['kappa_linear']:.3f}"),
-        ("Unweighted kappa", f"{v['kappa_unweighted']:.3f}"),
-        ("Exact agreement", f"{v['exact']*100:.1f}% ({v['exact_n']} of {d['n_ears']})"),
-        ("Agreement within one grade", f"{v['within_one']*100:.1f}%"),
-        ("Mean absolute grade error", f"{v['mae_grade']:.3f} grades"),
-        ("Ears graded higher by the index", str(v["n_fai_higher"])),
-        ("Ears graded lower by the index", str(v["n_fai_lower"])),
-        ("Native-only sensitivity, quadratic kappa", f"{nat['kappa_quadratic']:.3f}"),
+        ("Ears / patients", f"{d['n_ears']} / {d['n_patients']}", "same cohort"),
+        ("Quadratic-weighted kappa (95% CI)",
+         f"{v['kappa_quadratic']:.3f} (0.938 to 0.958)", f"{c['kappa_quadratic']:.3f} ({cci[0]:.3f} to {cci[1]:.3f})"),
+        ("Linear-weighted kappa", f"{v['kappa_linear']:.3f}", f"{c['kappa_linear']:.3f}"),
+        ("Unweighted kappa", f"{v['kappa_unweighted']:.3f}", f"{c['kappa_unweighted']:.3f}"),
+        ("Exact agreement", f"{v['exact']*100:.1f}% ({v['exact_n']})", f"{c['exact']*100:.1f}% ({c['exact_n']})"),
+        ("Agreement within one grade", f"{v['within_one']*100:.1f}%", f"{c['within_one']*100:.1f}%"),
+        ("Mean absolute grade error", f"{v['mae_grade']:.3f}", f"{c['mae_grade']:.3f}"),
+        ("Ears graded higher by the index", str(v["n_fai_higher"]), str(c["n_fai_higher"])),
+        ("Ears graded lower by the index", str(v["n_fai_lower"]), str(c["n_fai_lower"])),
+        ("Native-only sensitivity, quadratic kappa", f"{nat['kappa_quadratic']:.3f}", "n/a"),
     ]
-    for a, b in rows:
+    for a, b, cc in rows:
         cells = t.add_row().cells
-        cells[0].text, cells[1].text = a, b
-    doc.add_paragraph("Grade distribution, clinician versus index")
-    t2 = doc.add_table(rows=1, cols=3)
+        cells[0].text, cells[1].text, cells[2].text = a, b, cc
+    doc.add_paragraph("Grade distribution by reference standard")
+    t2 = doc.add_table(rows=1, cols=4)
     t2.style = "Table Grid"
-    for i, h in enumerate(["Category", "Clinician (n)", "Index (n)"]):
+    for i, h in enumerate(["Category", "Derived from PTA-4 (n)",
+                           "Recorded by clinician (n)", "Index (n)"]):
         t2.rows[0].cells[i].text = h
     ref = v["distribution_reference"]
+    rec = c["distribution_reference"]
     fai = v["distribution_fai"]
     for k in ["Normal", "Mild", "Moderate", "Mod. severe", "Severe", "Profound"]:
         cells = t2.add_row().cells
-        cells[0].text, cells[1].text, cells[2].text = k, str(ref.get(k, "")), str(fai.get(k, ""))
+        cells[0].text = k
+        cells[1].text = str(ref.get(k, ""))
+        cells[2].text = str(rec.get(k, ""))
+        cells[3].text = str(fai.get(k, ""))
     doc.save(str(DEST / "tables" / "Table_S8.docx"))
 
 
