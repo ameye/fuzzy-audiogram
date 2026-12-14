@@ -79,15 +79,18 @@ Record-level, from the chart, in the attached guide's section 2:
    the wrong box.
 3. **The consultant's grade** — answer Question 1 above before anything is corrected in that column.
 
-## 3. One document: the ethical approval letter
+## 3. The ethics certificate: one line to confirm
 
-The protocol was submitted for ethical clearance with a request for a waiver of consent, and the
-cover letter is on file. What I do not have is the committee's **approval letter** — the one carrying
-the reference number and the approval date.
+The clearance certificate is now on file (reference **ERC/2026/10/25**, final determination 22 October
+2026, valid to 21 October 2027), so nothing is missing on that front and the department has already
+done what was needed.
 
-No journal will publish a retrospective analysis of patient records without an ethics statement
-naming the committee and that reference. Could the department send me a copy of the approval letter,
-or the reference number and date if the letter is on file elsewhere?
+One point to confirm, because the journal will check it: the certificate names **Dr Samuel Oluyomi
+Ayodele alone** as investigator, while the paper has two authors. Could the department confirm
+whether the protocol's investigator list was amended to include me as a co-investigator — and if it
+was, send the amended letter so it can be filed with the certificate? If it was not, a short note
+confirming that the data were supplied under the approved investigator's approval is enough, and I
+will word the ethics statement to match it exactly.
 
 ## How to return the answers
 
