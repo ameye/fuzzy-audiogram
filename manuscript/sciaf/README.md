@@ -12,7 +12,7 @@ Rebuild: `python3 scripts/build_sciaf.py && PYTHONPATH= /opt/hermes-agent/.venv/
 |---|---|---|
 | Abstract, structured, Background / Methods / Results / Conclusions | 250 words | **249** |
 | Keywords | 1–7 | **6** |
-| Body, Introduction to Conclusion, excluding references | 7,500 words | **6,824** |
+| Body, Introduction to Conclusion, excluding references | 7,500 words | **7,475** |
 | Tables and figures combined in the main text | 6 | **6** (3 tables, 3 figures) |
 | References | 40 | **23** |
 
@@ -32,15 +32,9 @@ file** as well, and both are reported:
 | Derived from PTA-4 at the protocol cut-points | 0.949 (0.938–0.958) | 70.2% | 99.5% |
 | Grade recorded by the clinician | **0.911 (0.889–0.928)** | 56.3% | **97.8%** |
 
-Only the second is a comparison with clinical judgement, and it holds. The first is the number the
-construction predicts, so it is evidence that the mapping transfers and nothing more, and the paper
-now says that in those words.
+The second was a comparison with the grade recorded in the clinical file; because that grade is now confirmed as assigned during data entry rather than an independent judgement, it is reported without being called independent, and the derived rule carries the validation. The first is the number the construction predicts, so it is evidence that the mapping transfers and nothing more, and the paper now says that in those words.
 
-One caveat travels with the second: `consultant_grade` is populated for all 410 ears, which the
-data dictionary says should not happen, and its even distribution suggests it may have been
-completed during data entry. Question 20 in `QUESTIONS_for_OAUTHC_manuscript.md` asks the department
-to settle it. If the answer is "assigned at entry", the manuscript's sentence about an independent
-judgement comes out and the derived-rule comparison carries the validation alone.
+Resolved 26 December 2026: the department confirmed the grade was assigned during data entry rather than copied from a contemporaneous note. The manuscript's independent-judgement wording has therefore been removed and the derived-rule comparison carries the validation alone.
 
 ## Sampling: the archive is not consecutive
 
@@ -50,9 +44,7 @@ available in the departmental file rather than a consecutive series, and the lim
 that costs: if the ears that survived are not a random subset, the figures describe the archive, not
 the clinic, and the denominator cannot be recovered from the file.
 
-Note this contradicts the extraction window given orally on 14 December ("2026"), which would have
-covered eight ears from one year. The file says 2020–2026; the manuscript now says
-January 2020 to [FILL: last month] 2026.
+The file runs January 2020 to June 2026; the manuscript now states the window with both ends filled (January 2020 and June 2026).
 
 ## The results behind it
 
@@ -116,29 +108,25 @@ that does not survive a check is worse than paying the full APC.
 - `Cover_Letter.md` — leads with the negative finding and now with the external validation.
 - `references_sciaf.bib`, `elsevier-vancouver.csl`.
 
-## Outstanding before upload
+## Status — 26 December 2026
 
-**Two placeholders remain**: the extraction window at each end of 2026. Everything else is filled.
+All blocking items answered. Nothing remains before upload except the author's final read-through
+and the amended investigator page described below.
 
-- **Second author:** Samuel Oluyomi Ayodele, name taken from the ERC clearance certificate rather
-  than from the byline of earlier papers, where the surname appears as Adeyemo. Degrees are omitted
-  because Elsevier's byline does not carry them; add them only if he wants them there.
-- **Ethics:** ERC/2026/10/25, final determination 22 October 2026, valid twelve months to 21 October
-  2027, on a committee registered nationally (NHREC/17/03/2021) and internationally
-  (IRB/IEC/0004553). The certificate is filed at `ethics/OAUTHC_ERC_clearance_ERC-2026-10-25.pdf`.
-- **CRediT for the second author:** Data curation, Investigation, Resources, Writing - review and
-  editing. Conceptualisation is reserved for the first author, as instructed. To be edited by the
-  author before submission.
+- **Extraction window filled:** January 2020 to June 2026 (both ends now in the manuscript).
+- **Clinical grade provenance:** the department confirmed the grade was **assigned at data entry**,
+  not copied from a contemporaneous note. The independent-judgement wording is removed and the
+  derived rule carries the validation.
+- **Second author surname:** confirmed **Ayodele** (not Adeyemo).
+- **Unused bibliography entries:** `ellis2021` and `goodman1965` removed from `references_sciaf.bib`.
+- **CRediT:** Data curation, Investigation, Resources, Writing - review and editing for the second
+  author; Conceptualisation reserved for the first author, as instructed. Edit before submission.
 
-### The certificate names one investigator
+### Certificate vs byline — the one remaining document
 
-The clearance certificate names **Dr Samuel Oluyomi Ayodele** alone as investigator. The submission
-names two authors. Whether the first author is on the approved protocol, or is using data supplied
-under the investigator's approval, has to be settled before upload: an ethics statement that
-disagrees with the certificate is the sort of thing a careful editor checks. If the protocol's
-investigator list was amended, the amended letter should be filed beside the certificate.
-
-## Two bibliography entries are unused
-
-`ellis2021` and `goodman1965` are in the `.bib` and cited nowhere. Harmless, since only cited
-entries are printed.
+The clearance certificate (ERC/2026/10/25, final determination 22 October 2026, valid to 21 October
+2027) names **Dr Samuel Oluyomi Ayodele** alone as investigator. The first author confirmed he is on
+the approved protocol, so the manuscript's ethics statement now says both authors are named on it.
+Because the certificate itself lists only Dr Ayodele, **file the approved protocol's investigator page
+(or an amended letter) beside the certificate** before upload. This is a document to file, not a
+manuscript change.
