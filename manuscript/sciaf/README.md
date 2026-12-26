@@ -110,8 +110,7 @@ that does not survive a check is worse than paying the full APC.
 
 ## Status — 26 December 2026
 
-All blocking items answered. Nothing remains before upload except the author's final read-through
-and the amended investigator page described below.
+All blocking items answered. Nothing remains before upload except the author's final read-through.
 
 - **Extraction window filled:** January 2020 to June 2026 (both ends now in the manuscript).
 - **Clinical grade provenance:** the department confirmed the grade was **assigned at data entry**,
@@ -122,11 +121,11 @@ and the amended investigator page described below.
 - **CRediT:** Data curation, Investigation, Resources, Writing - review and editing for the second
   author; Conceptualisation reserved for the first author, as instructed. Edit before submission.
 
-### Certificate vs byline — the one remaining document
+### Certificate used as-is
 
 The clearance certificate (ERC/2026/10/25, final determination 22 October 2026, valid to 21 October
-2027) names **Dr Samuel Oluyomi Ayodele** alone as investigator. The first author confirmed he is on
-the approved protocol, so the manuscript's ethics statement now says both authors are named on it.
-Because the certificate itself lists only Dr Ayodele, **file the approved protocol's investigator page
-(or an amended letter) beside the certificate** before upload. This is a document to file, not a
-manuscript change.
+2027) names **Dr Samuel Oluyomi Ayodele** alone as investigator and is filed as-is, with no amended
+investigator page. The ethics statement reports the certificate exactly as it reads — it names
+Dr Ayodele as investigator — so the statement does not contradict the filed document. The first
+author's own approval on the protocol is not asserted in the manuscript because the certificate does
+not record it.
